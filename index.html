@@ -76,7 +76,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pband.full .awake{display:none!important}
 .qr input{width:96px;height:28px}
 .qr b{font:700 14px/1 system-ui,sans-serif;color:var(--star);min-width:3.2em}
-.micnote{position:absolute;bottom:8px;left:50%;transform:translate(-50%,10px) scale(.7);z-index:5;padding:6px 14px 7px;border-radius:16px;font:900 clamp(24px,5vw,38px)/1 system-ui,sans-serif;color:#111;background:#ffd93d;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 22px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;white-space:nowrap}
+.micnote{position:absolute;top:0;left:50%;transform:translate(-50%,10px) scale(.7);z-index:5;padding:4px 10px 5px;border-radius:14px;font:900 clamp(18px,3.6vw,28px)/1 system-ui,sans-serif;color:#111;background:#ffd93d;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 22px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;white-space:nowrap}
 .micnote small{display:block;font:700 11px/1.2 system-ui,sans-serif;text-align:center;opacity:.8}
 .micnote.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .micnote.ok{background:#5ad65a}.micnote.bad{background:#ff5a5f;color:#fff}
@@ -91,7 +91,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cal p b{font-size:15px;min-width:0}
 .cal .warn{color:#ffb4a8}
 .awake{font-size:13px;color:#7fd19b;white-space:nowrap}
-.housing{background:linear-gradient(#232326,#151517);border-radius:22px;padding:10px 10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.housing{position:relative;background:linear-gradient(#232326,#151517);border-radius:22px;padding:10px 10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
 .kar{min-height:58px;padding:6px 10px 8px;text-align:center;font-size:clamp(18px,2.6vw,26px);line-height:1.3}
 .kar .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kar .l2{font-size:.72em;color:#7f8c85}
@@ -140,6 +140,27 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pband.full .rng{font-size:14px}
 .pband.full .kar{min-height:46px;font-size:20px;padding:2px 8px 4px}
 .pband.full .lane{height:max(110px,calc(100dvh - 280px))}
+.pband.full{display:flex;flex-direction:column}
+.pband.full .stage{display:flex;flex-direction:column;flex:1 1 auto;min-height:100%}
+.pband.full .housing{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.pband.full .board{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.pband.full .lane{flex:1 1 auto;height:auto;min-height:70px}
+.pband.full .ctrl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pband.full .ctrl::-webkit-scrollbar{display:none}
+.pband.full .ctrl>*{flex:none}
+.pband.full .stage{width:100%;min-width:0;max-width:none}
+.pband.full .ctrl,.pband.full .kidp,.pband.full .housing{max-width:100%;min-width:0}
+.pband.full .ctrl:has(.more.open){flex-wrap:wrap}
+.pband.full .ctrl .more{flex:1 1 100%}
+.pband.full .qr .ql{display:none}
+.pband.full .qr input{width:84px}
+.pband.full .kidp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
+.pband.full .kidp>*{flex:none}
+.pband.full .kidp .chk{display:none}
+.pband.full .kb{flex:none}
+.pband.full .prog{flex:none}
+.pband.full.kid .kar{min-height:54px;padding-top:2px;padding-bottom:2px}
+.pband.full .pet{width:56px}
 .pband.full .kb{height:clamp(90px,26dvh,170px)}
 body.lock{overflow:hidden}
 .songbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px 4px 8px;background:var(--bg2);border:1px solid #2f5a45;border-radius:14px;cursor:pointer;text-align:left;max-width:min(100%,420px)}
@@ -215,15 +236,18 @@ body.lock{overflow:hidden}
 .kid .w{font-size:clamp(13px,2vw,20px)}
 .toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#fff;color:#1b1b1b;font:600 17px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:3}
 .toast.show{opacity:1}
-.hud{position:absolute;right:8px;top:8px;z-index:3;padding:4px 10px;border-radius:10px;background:rgba(6,12,9,.7);font:600 15px/1.3 system-ui,sans-serif;color:#eef2ee;pointer-events:none}
+.hud{position:absolute;left:8px;top:8px;z-index:3;padding:4px 10px;border-radius:10px;background:rgba(6,12,9,.7);font:600 15px/1.3 system-ui,sans-serif;color:#eef2ee;pointer-events:none}
 .hud b{font-size:20px;color:#ffd93d}
 .hud .cb{color:#ff8a3d}
-.judge{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:3;font:900 clamp(26px,5vw,40px)/1 system-ui,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
+.judge{position:absolute;left:50%;top:8px;transform:translate(-50%,0) scale(.6);opacity:0;z-index:3;padding:3px 12px;border-radius:12px;background:rgba(6,12,9,.55);font:900 clamp(17px,3vw,26px)/1.1 system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
 .judge.pop{animation:jpop .75s ease-out}
-.pet{display:none;position:absolute;left:6px;top:6px;z-index:4;width:clamp(78px,15vw,118px);pointer-events:none}
+.pet{display:none;position:absolute;right:8px;top:2px;z-index:6;width:clamp(66px,11vw,92px);pointer-events:none}
+.kid .kar{padding-right:clamp(76px,13vw,104px);padding-left:clamp(76px,13vw,104px);min-height:clamp(72px,12vw,96px)}
+.pband.full.kid .kar{min-height:70px}
+.pband.full .pet{width:66px;top:0}
 .kid .pet{display:block}
 .pet .petsvg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
-.pbub{position:absolute;left:92%;top:4px;white-space:nowrap;padding:5px 10px;border-radius:14px 14px 14px 4px;background:#fff;color:#2b1d14;font:800 clamp(13px,2.4vw,17px)/1.1 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.4);opacity:0;transform:scale(.6);transform-origin:left bottom;transition:opacity .15s,transform .15s}
+.pbub{position:absolute;right:2px;top:calc(100% - 4px);white-space:nowrap;padding:5px 10px;border-radius:14px 4px 14px 14px;background:#fff;color:#2b1d14;font:800 clamp(13px,2.4vw,17px)/1.1 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.4);opacity:0;transform:scale(.6);transform-origin:right top;transition:opacity .15s,transform .15s}
 .pbub.show{opacity:1;transform:scale(1)}
 .pet .ex,.pet .mx,.pet .fx{display:none}
 .pet[data-e=open] .e-open,.pet[data-e=happy] .e-happy,.pet[data-e=closed] .e-closed,.pet[data-e=wide] .e-wide,.pet[data-e=star] .e-star,.pet[data-e=sad] .e-sad,.pet[data-e=cry] .e-cry{display:inline}
@@ -265,7 +289,7 @@ body.lock{overflow:hidden}
 .k.good{box-shadow:0 0 26px 10px #5ad65a;z-index:3}
 .k.hold{box-shadow:0 0 22px 8px var(--c);filter:brightness(1.15)}
 @media (prefers-reduced-motion:reduce){.pet *{animation:none!important}}
-@keyframes jpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(.95)}}
+@keyframes jpop{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}20%{opacity:.95;transform:translate(-50%,0) scale(1.08)}70%{opacity:.9;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-6px) scale(.95)}}
 .k.bad{background:#ff4d4d!important;animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .pband.full .kidp{margin-bottom:4px;padding:4px 8px}
@@ -299,7 +323,7 @@ body.lock{overflow:hidden}
       <span class="awake" id="awake" hidden>● képernyő ébren</span>
       <div class="more" id="more">
         <label class="rng">Tempó <input id="tempo" type="range" min="40" max="120" step="5" value="70"> <span id="tv">70%</span></label>
-        <label class="chk nk"><input type="checkbox" id="wait"> Várj rám</label>
+        <label class="chk"><input type="checkbox" id="wait"> Várj rám</label>
         <label class="chk"><input type="checkbox" id="snd" checked> Hang</label>
         <label class="chk nk"><input type="checkbox" id="names" checked> Hangnevek</label>
         <label class="chk"><input type="checkbox" id="syms" checked> Jelek</label>
@@ -335,10 +359,11 @@ body.lock{overflow:hidden}
       <p id="calmsg"></p>
     </div>
     <div class="housing">
+      <div class="pet" id="pet" data-e="open" data-m="smile" data-a="idle"><svg viewBox="0 0 120 120" class="petsvg" aria-hidden="true"> <g class="pb">  <g class="tail"><path d="M84 92 C104 92 110 74 102 62 C98 56 92 60 96 66 C100 74 96 84 82 84Z" fill="#ffb26b"/><path d="M101 63 C99 58 94 58 95 64Z" fill="#fff4e6"/></g>  <ellipse cx="60" cy="92" rx="28" ry="22" fill="#ffb26b"/><ellipse cx="60" cy="97" rx="16" ry="14" fill="#fff4e6"/>  <g class="arms"><g class="armL"><ellipse cx="38" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="38" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g><g class="armR"><ellipse cx="82" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="82" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g></g>  <g class="head">   <g class="earL"><path d="M28 40 L30 10 L52 28Z" fill="#ffb26b"/><path d="M33 34 L34 17 L46 28Z" fill="#ff8fa3"/></g>   <g class="earR"><path d="M92 40 L90 10 L68 28Z" fill="#ffb26b"/><path d="M87 34 L86 17 L74 28Z" fill="#ff8fa3"/></g>   <ellipse cx="60" cy="50" rx="36" ry="30" fill="#ffb26b"/>   <path d="M50 22 Q54 30 52 36 M60 20 Q60 29 60 34 M70 22 Q66 30 68 36" stroke="#e8893d" stroke-width="3" fill="none" stroke-linecap="round"/>   <ellipse cx="60" cy="62" rx="20" ry="13" fill="#fff4e6"/>   <g class="cheek"><ellipse cx="36" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/><ellipse cx="84" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/></g>   <g class="ex e-open"><g class="blink"><ellipse cx="46" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><ellipse cx="74" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><circle cx="48" cy="45" r="2.4" fill="#fff"/><circle cx="76" cy="45" r="2.4" fill="#fff"/></g></g>   <g class="ex e-happy"><path d="M39 50 Q46 40 53 50 M67 50 Q74 40 81 50" stroke="#2b1d14" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>   <g class="ex e-closed"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>   <g class="ex e-wide"><circle cx="46" cy="47" r="8.5" fill="#fff"/><circle cx="74" cy="47" r="8.5" fill="#fff"/><circle cx="46" cy="48" r="5" fill="#2b1d14"/><circle cx="74" cy="48" r="5" fill="#2b1d14"/><circle cx="47.5" cy="46" r="1.8" fill="#fff"/><circle cx="75.5" cy="46" r="1.8" fill="#fff"/></g>   <g class="ex e-star"><path d="M46 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z M74 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#ffd93d" stroke="#e8a400" stroke-width="1"/></g>   <g class="ex e-sad"><ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><circle cx="47.5" cy="47.5" r="2" fill="#fff"/><circle cx="75.5" cy="47.5" r="2" fill="#fff"/><path d="M38 38 L52 42 M82 38 L68 42" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/></g>   <g class="ex e-cry"><path d="M39 48 Q46 43 53 48 M67 48 Q74 43 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="tear" d="M42 52 q-4 8 0 10 q4 -2 0 -10z M78 52 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g>   <path d="M56 56 L64 56 L60 60Z" fill="#ff6f8a"/>   <g class="mx m-smile"><path d="M52 62 Q56 67 60 62 Q64 67 68 62" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-big"><path d="M50 62 Q60 62 70 62 Q68 76 60 76 Q52 76 50 62Z" fill="#7a2a2a"/><path d="M54 70 Q60 66 66 70 Q63 75 60 75 Q57 75 54 70Z" fill="#ff6f8a"/></g>   <g class="mx m-o"><ellipse cx="60" cy="67" rx="4.5" ry="5.5" fill="#7a2a2a"/></g>   <g class="mx m-sad"><path d="M52 69 Q60 62 68 69" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-puff"><ellipse cx="60" cy="65" rx="7" ry="3.5" fill="#2b1d14"/><circle cx="40" cy="62" r="7" fill="#ffc48c"/><circle cx="80" cy="62" r="7" fill="#ffc48c"/></g>   <g class="mx m-wavy"><path d="M51 66 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#2b1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>   <path d="M26 56 L12 52 M26 61 L12 63 M94 56 L108 52 M94 61 L108 63" stroke="#e8893d" stroke-width="1.6" stroke-linecap="round"/>  </g> </g> <g class="fx fx-hearts"><path d="M14 30 c-4 -6 -12 -1 -6 5 l6 5 6 -5 c6 -6 -2 -11 -6 -5z" fill="#ff5a7a"/><path d="M104 20 c-3 -5 -10 -1 -5 4 l5 4 5 -4 c5 -5 -2 -9 -5 -4z" fill="#ff5a7a"/></g> <g class="fx fx-notes"><text x="6" y="28" font-size="20" fill="#ffd93d">♪</text><text x="98" y="22" font-size="18" fill="#7cc7ff">♫</text></g> <g class="fx fx-spark"><path d="M12 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd93d"/><path d="M104 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/><path d="M108 50 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#ffd93d"/></g> <g class="fx fx-zzz"><text x="88" y="24" font-size="14" font-weight="800" fill="#cfe">z</text><text x="98" y="14" font-size="18" font-weight="800" fill="#cfe">Z</text></g> <g class="fx fx-sweat"><path d="M96 30 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g> <g class="fx fx-q"><text x="94" y="26" font-size="22" font-weight="900" fill="#ffd93d">?</text></g></svg><div class="pbub" id="pbub"></div></div>
       <div class="kar" id="kar" aria-live="off"></div>
       <div class="board" id="board">
-        <div class="lane" id="lane"><canvas id="cv"></canvas><div class="micnote" id="micnote"></div><div class="pet" id="pet" data-e="open" data-m="smile" data-a="idle"><svg viewBox="0 0 120 120" class="petsvg" aria-hidden="true"> <g class="pb">  <g class="tail"><path d="M84 92 C104 92 110 74 102 62 C98 56 92 60 96 66 C100 74 96 84 82 84Z" fill="#ffb26b"/><path d="M101 63 C99 58 94 58 95 64Z" fill="#fff4e6"/></g>  <ellipse cx="60" cy="92" rx="28" ry="22" fill="#ffb26b"/><ellipse cx="60" cy="97" rx="16" ry="14" fill="#fff4e6"/>  <g class="arms"><g class="armL"><ellipse cx="38" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="38" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g><g class="armR"><ellipse cx="82" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="82" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g></g>  <g class="head">   <g class="earL"><path d="M28 40 L30 10 L52 28Z" fill="#ffb26b"/><path d="M33 34 L34 17 L46 28Z" fill="#ff8fa3"/></g>   <g class="earR"><path d="M92 40 L90 10 L68 28Z" fill="#ffb26b"/><path d="M87 34 L86 17 L74 28Z" fill="#ff8fa3"/></g>   <ellipse cx="60" cy="50" rx="36" ry="30" fill="#ffb26b"/>   <path d="M50 22 Q54 30 52 36 M60 20 Q60 29 60 34 M70 22 Q66 30 68 36" stroke="#e8893d" stroke-width="3" fill="none" stroke-linecap="round"/>   <ellipse cx="60" cy="62" rx="20" ry="13" fill="#fff4e6"/>   <g class="cheek"><ellipse cx="36" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/><ellipse cx="84" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/></g>   <g class="ex e-open"><g class="blink"><ellipse cx="46" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><ellipse cx="74" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><circle cx="48" cy="45" r="2.4" fill="#fff"/><circle cx="76" cy="45" r="2.4" fill="#fff"/></g></g>   <g class="ex e-happy"><path d="M39 50 Q46 40 53 50 M67 50 Q74 40 81 50" stroke="#2b1d14" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>   <g class="ex e-closed"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>   <g class="ex e-wide"><circle cx="46" cy="47" r="8.5" fill="#fff"/><circle cx="74" cy="47" r="8.5" fill="#fff"/><circle cx="46" cy="48" r="5" fill="#2b1d14"/><circle cx="74" cy="48" r="5" fill="#2b1d14"/><circle cx="47.5" cy="46" r="1.8" fill="#fff"/><circle cx="75.5" cy="46" r="1.8" fill="#fff"/></g>   <g class="ex e-star"><path d="M46 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z M74 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#ffd93d" stroke="#e8a400" stroke-width="1"/></g>   <g class="ex e-sad"><ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><circle cx="47.5" cy="47.5" r="2" fill="#fff"/><circle cx="75.5" cy="47.5" r="2" fill="#fff"/><path d="M38 38 L52 42 M82 38 L68 42" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/></g>   <g class="ex e-cry"><path d="M39 48 Q46 43 53 48 M67 48 Q74 43 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="tear" d="M42 52 q-4 8 0 10 q4 -2 0 -10z M78 52 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g>   <path d="M56 56 L64 56 L60 60Z" fill="#ff6f8a"/>   <g class="mx m-smile"><path d="M52 62 Q56 67 60 62 Q64 67 68 62" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-big"><path d="M50 62 Q60 62 70 62 Q68 76 60 76 Q52 76 50 62Z" fill="#7a2a2a"/><path d="M54 70 Q60 66 66 70 Q63 75 60 75 Q57 75 54 70Z" fill="#ff6f8a"/></g>   <g class="mx m-o"><ellipse cx="60" cy="67" rx="4.5" ry="5.5" fill="#7a2a2a"/></g>   <g class="mx m-sad"><path d="M52 69 Q60 62 68 69" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-puff"><ellipse cx="60" cy="65" rx="7" ry="3.5" fill="#2b1d14"/><circle cx="40" cy="62" r="7" fill="#ffc48c"/><circle cx="80" cy="62" r="7" fill="#ffc48c"/></g>   <g class="mx m-wavy"><path d="M51 66 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#2b1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>   <path d="M26 56 L12 52 M26 61 L12 63 M94 56 L108 52 M94 61 L108 63" stroke="#e8893d" stroke-width="1.6" stroke-linecap="round"/>  </g> </g> <g class="fx fx-hearts"><path d="M14 30 c-4 -6 -12 -1 -6 5 l6 5 6 -5 c6 -6 -2 -11 -6 -5z" fill="#ff5a7a"/><path d="M104 20 c-3 -5 -10 -1 -5 4 l5 4 5 -4 c5 -5 -2 -9 -5 -4z" fill="#ff5a7a"/></g> <g class="fx fx-notes"><text x="6" y="28" font-size="20" fill="#ffd93d">♪</text><text x="98" y="22" font-size="18" fill="#7cc7ff">♫</text></g> <g class="fx fx-spark"><path d="M12 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd93d"/><path d="M104 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/><path d="M108 50 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#ffd93d"/></g> <g class="fx fx-zzz"><text x="88" y="24" font-size="14" font-weight="800" fill="#cfe">z</text><text x="98" y="14" font-size="18" font-weight="800" fill="#cfe">Z</text></g> <g class="fx fx-sweat"><path d="M96 30 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g> <g class="fx fx-q"><text x="94" y="26" font-size="22" font-weight="900" fill="#ffd93d">?</text></g></svg><div class="pbub" id="pbub"></div></div><div class="toast" id="toast"></div><div class="hud" id="hud" hidden></div><div class="judge" id="judge"></div><div class="msg" id="msg">Nyomd meg az Indítást!</div></div>
-        <div class="kb" id="kb"></div>
+        <div class="lane" id="lane"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="hud" id="hud" hidden></div><div class="judge" id="judge"></div><div class="msg" id="msg">Nyomd meg az Indítást!</div></div>
+        <div class="kb" id="kb"></div><div class="micnote" id="micnote"></div>
       </div>
       <div class="prog"><i id="bar"></i></div>
     </div>
@@ -1106,11 +1131,11 @@ function onMicNote(m){lastRes="";if(HOLD&&HOLD.src==="mic")endHold();inSrc="mic"
 function micShow(m,res){const k=keyEl[m]||keyEl[Object.keys(keyEl).find(x=>x%12===m%12)],e=$("micnote");
   kb.querySelectorAll(".k.mic").forEach(x=>x.classList.remove("mic","ok","bad"));
   if(k){k.classList.add("mic","down");if(res)k.classList.add(res)}
-  const g=k?geo(+k.dataset.m):null;e.style.left=g?Math.max(8,Math.min(92,(g.x+g.w/2)*100))+"%":"50%";
+  const g=k?geo(+k.dataset.m):null;e.style.left=g?Math.max(8,Math.min(92,(g.x+g.w/2)*100))+"%":"50%";e.style.top=(kb.offsetTop+kb.offsetHeight*.38)+"px";
   e.className="micnote show"+(res?" "+res:"");e.innerHTML=esc(nm(m))+`<small>${res==="ok"?"✓ jó hang":res==="bad"?"✗ nem ez":"🎤 hallom"}</small>`;
   clearTimeout(micT);micT=setTimeout(()=>{e.classList.remove("show");kb.querySelectorAll(".k.mic").forEach(x=>x.classList.remove("mic","ok","bad","down"))},650)}
-$("mic").onclick=async()=>{if(micOn){micOn=false;micStop();$("mic").setAttribute("aria-pressed","false");$("micp").classList.remove("show");$("wait").checked=false;keysOn="";return}
-  $("micp").classList.add("show");const ok=await micStart();micOn=ok;$("mic").setAttribute("aria-pressed",String(ok));if(ok){$("heard").textContent="–";if(!$("wait").checked){$("wait").checked=true;keysOn=""}}};
+$("mic").onclick=async()=>{if(micOn){micOn=false;micStop();$("mic").setAttribute("aria-pressed","false");$("micp").classList.remove("show");$("wait").checked=load("kd-wait")==="1";keysOn="";return}
+  $("micp").classList.add("show");const ok=await micStart();micOn=ok;$("mic").setAttribute("aria-pressed",String(ok));if(ok){$("heard").textContent="–";if(load("kd-wait")===null&&!$("wait").checked){$("wait").checked=true;keysOn=""}}};
 
 /* ---------- Gyerek mód ---------- */
 const PRAISE=["Szuper!","Ügyes vagy!","Hű, de jó!","Bravó!","Csillagos ötös!","Nagyon szép!","Igazi zongorista!"];
@@ -1136,7 +1161,7 @@ const BURSTS=[];
 function burst(m,n){const g=geo(m);if(!g)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=.25+Math.random()*.5;BURSTS.push({x:g.x+g.w/2,y:1,vx:Math.cos(a)*v*.25,vy:-Math.abs(Math.sin(a))*v-.3,t:0,c:COL[m%12]})}}
 function party(n){for(let i=0;i<(n||40);i++){const a=Math.random()*Math.PI*2,v=.3+Math.random()*.7;BURSTS.push({x:Math.random(),y:.6+Math.random()*.4,vx:Math.cos(a)*v*.2,vy:-Math.abs(Math.sin(a))*v-.2,t:0,c:COL[Math.floor(Math.random()*12)]})}}
 function setKid(on){kid=on;store("kd-kid",on?"1":"0");$("pband").classList.toggle("kid",on);$("kidBtn").setAttribute("aria-pressed",on);$("kidBtn").textContent=on?"✓ Gyerek mód":"Gyerek mód";if(on){petLast=performance.now();petBase="idle";setTimeout(()=>petSet("joy","Szia! Én Cirmi cica vagyok!",2400),300)}
-  if(on){$("wait").checked=micOn;$("only").checked=true;$("names").checked=true;kb.classList.remove("hidenames");if(+$("tempo").value>60){$("tempo").value=55;$("tv").textContent="55%"}layoutKeys();prepLine(kidLine)}
+  if(on){const w=load("kd-wait");$("wait").checked=w===null?micOn:w==="1";$("only").checked=true;$("names").checked=true;kb.classList.remove("hidenames");keysOn="";layoutKeys();prepLine(kidLine)}
   else{seg=null;demo=false;reset()}}
 
 /* hópelyhek */
@@ -1213,7 +1238,7 @@ $("full").onclick=()=>{const b=$("pband"),on=!b.classList.contains("full");b.cla
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&$("pband").classList.contains("full")){$("pband").classList.remove("full");document.body.classList.remove("lock");$("full").innerHTML="⛶ <span class=lbl>Teljes képernyő</span>"}});
 /* beállítások visszatöltése */
 {const t=load("kd-tempo");if(t){$("tempo").value=t;$("tv").textContent=t+"%";$("tempo2").value=t;$("tv2").textContent=t+"%"}
- for(const id of["snd","names","only","calon"]){const v=load("kd-"+id);if(v!==null)$(id).checked=v==="1"}
+ for(const id of["snd","names","only","calon","wait"]){const v=load("kd-"+id);if(v!==null)$(id).checked=v==="1"}
  {const v=+load("kd-cnt");if(v>=3&&v<=22)calCount=v}
  {const v=load("kd-syms");if(v!==null)$("syms").checked=v==="1"}
  kb.classList.toggle("hidenames",!$("names").checked);kb.classList.toggle("showsym",$("syms").checked)}
