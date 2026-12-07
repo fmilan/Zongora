@@ -242,6 +242,7 @@ body.lock{overflow:hidden}
 .judge{position:absolute;left:50%;top:8px;transform:translate(-50%,0) scale(.6);opacity:0;z-index:3;padding:3px 12px;border-radius:12px;background:rgba(6,12,9,.55);font:900 clamp(17px,3vw,26px)/1.1 system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
 .judge.pop{animation:jpop .75s ease-out}
 .pet{display:none;position:absolute;right:8px;top:2px;z-index:6;width:clamp(66px,11vw,92px);pointer-events:none}
+.pet .petsvg{pointer-events:auto}
 .kid .kar{padding-right:clamp(76px,13vw,104px);padding-left:clamp(76px,13vw,104px);min-height:clamp(72px,12vw,96px)}
 .pband.full.kid .kar{min-height:70px}
 .pband.full .pet{width:66px;top:0}
@@ -250,7 +251,7 @@ body.lock{overflow:hidden}
 .pbub{position:absolute;right:2px;top:calc(100% - 4px);white-space:nowrap;padding:5px 10px;border-radius:14px 4px 14px 14px;background:#fff;color:#2b1d14;font:800 clamp(13px,2.4vw,17px)/1.1 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.4);opacity:0;transform:scale(.6);transform-origin:right top;transition:opacity .15s,transform .15s}
 .pbub.show{opacity:1;transform:scale(1)}
 .pet .ex,.pet .mx,.pet .fx{display:none}
-.pet[data-e=open] .e-open,.pet[data-e=happy] .e-happy,.pet[data-e=closed] .e-closed,.pet[data-e=wide] .e-wide,.pet[data-e=star] .e-star,.pet[data-e=sad] .e-sad,.pet[data-e=cry] .e-cry{display:inline}
+.pet[data-e=heart] .e-heart,.pet[data-e=spiral] .e-spiral,.pet[data-e=wink] .e-wink,.pet[data-e=open] .e-open,.pet[data-e=happy] .e-happy,.pet[data-e=closed] .e-closed,.pet[data-e=wide] .e-wide,.pet[data-e=star] .e-star,.pet[data-e=sad] .e-sad,.pet[data-e=cry] .e-cry{display:inline}
 .pet[data-m=smile] .m-smile,.pet[data-m=big] .m-big,.pet[data-m=o] .m-o,.pet[data-m=sad] .m-sad,.pet[data-m=puff] .m-puff,.pet[data-m=wavy] .m-wavy{display:inline}
 .pet[data-f~=hearts] .fx-hearts,.pet[data-f~=notes] .fx-notes,.pet[data-f~=spark] .fx-spark,.pet[data-f~=zzz] .fx-zzz,.pet[data-f~=sweat] .fx-sweat,.pet[data-f~=q] .fx-q{display:inline}
 .pet .fx{animation:pfx 1.2s ease-in-out infinite}
@@ -270,6 +271,25 @@ body.lock{overflow:hidden}
 .pet[data-a=sleep] .pb{animation:pbreath 3.6s ease-in-out infinite}.pet[data-a=sleep] .head{transform:rotate(-8deg)}.pet[data-a=sleep] .tail{animation:none}
 .pet[data-a=sway] .head{animation:psway 1.2s ease-in-out infinite}
 .pet[data-a=look] .head{animation:plook 1.6s ease-in-out infinite}.pet[data-a=look] .earL,.pet[data-a=look] .earR{animation:pear .8s ease-in-out infinite alternate}
+.pet .ex{transform:translateX(var(--lx,0px));transition:transform .25s}
+.pet[data-a=wave] .pb{animation:pbreath 1.2s ease-in-out infinite}.pet[data-a=wave] .armR{animation:pwave .35s ease-in-out infinite alternate}.pet[data-a=wave] .head{animation:ptilt 1.4s ease-in-out infinite}
+.pet[data-a=clap] .pb{animation:pbounce .5s ease-out infinite}.pet[data-a=clap] .armL{animation:pclapL .22s ease-in-out infinite alternate}.pet[data-a=clap] .armR{animation:pclapR .22s ease-in-out infinite alternate}
+.pet[data-a=wobble] .pb{animation:pwobble 1s ease-in-out infinite}.pet[data-a=wobble] .head{animation:pdizzy 1s linear infinite}
+.pet[data-a=stretch] .pb{animation:pstretch 1.6s ease-in-out 1}.pet[data-a=stretch] .armL{animation:parmL 1.6s ease-in-out 1}.pet[data-a=stretch] .armR{animation:parmR 1.6s ease-in-out 1}
+.pet[data-a=nod] .head{animation:pnod var(--beat,.6s) ease-in-out infinite}.pet[data-a=nod] .tail{animation-duration:calc(var(--beat,.6s)*2)}
+.pet[data-a=giggle] .pb{animation:pgiggle .18s ease-in-out 6}.pet[data-a=giggle] .armL{transform:rotate(-30deg)}.pet[data-a=giggle] .armR{transform:rotate(30deg)}
+.pet[data-a=chase] .pb{animation:pchase 1.4s ease-in-out 1}.pet[data-a=chase] .tail{animation:pwag .2s ease-in-out infinite}
+.pet.sing .m-smile,.pet.sing .m-sad,.pet.sing .m-o{display:none}.pet.sing .m-big{display:inline}
+@keyframes pwave{from{transform:rotate(-110deg)}to{transform:rotate(-160deg)}}
+@keyframes ptilt{50%{transform:rotate(8deg)}}
+@keyframes pclapL{from{transform:rotate(-40deg)}to{transform:rotate(-80deg) translateX(8px)}}@keyframes pclapR{from{transform:rotate(40deg)}to{transform:rotate(80deg) translateX(-8px)}}
+@keyframes pwobble{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes pdizzy{50%{transform:translateX(3px) rotate(4deg)}}
+@keyframes pstretch{30%{transform:scale(1.08,1.12)}60%{transform:scale(1.02,.96)}}
+@keyframes pnod{0%,100%{transform:translateY(0)}30%{transform:translateY(3px) rotate(-3deg)}}
+@keyframes pgiggle{50%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes pchase{25%{transform:translateX(-6px) rotate(-12deg)}50%{transform:scaleX(-1)}75%{transform:scaleX(-1) translateX(-6px)}100%{transform:scaleX(1)}}
+.pet .petsvg{cursor:pointer}
 @keyframes pbreath{50%{transform:scaleY(1.03)}}
 @keyframes pblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes pwag{50%{transform:rotate(-14deg)}}
@@ -308,45 +328,57 @@ body.lock{overflow:hidden}
 
 .side{display:contents}
 @media (orientation:landscape){
-.pband.full{padding:0}
-.pband.full .stage{display:flex;flex-direction:row-reverse;height:100%;min-height:0}
-.pband.full .side{display:flex;flex-direction:column;gap:6px;width:clamp(150px,21vw,200px);flex:none;overflow-y:auto;overflow-x:hidden;padding:6px;background:#050a08;border-left:1px solid #1d2b24;scrollbar-width:thin}
+.pband.full{padding:0;overflow:hidden}
+.pband.full .stage{display:flex;flex-direction:column;height:100%;min-height:0}
+.pband.full .side{position:relative;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:4px 6px;flex:none;padding:4px 6px 4px 6px;background:#050a08;border-bottom:1px solid #1d2b24;z-index:7}
+.pband.full.kid .side{padding-left:clamp(78px,10vw,96px);min-height:min(24vh,92px)}
 .pband.full .side *{font-family:system-ui,sans-serif}
-.pband.full .housing{flex:1 1 auto;min-width:0;border-radius:0;padding:2px 0 4px}
-.pband.full .ctrl{position:static;flex-direction:column;align-items:stretch;flex-wrap:nowrap;overflow:visible;margin:0;padding:0;box-shadow:none;background:none;gap:6px}
-.pband.full .ctrl:has(.more.open){flex-wrap:nowrap}
-.pband.full .ctrl>*{flex:none;width:100%;max-width:none;margin:0}
-.pband.full .nkw{display:flex;gap:6px}.pband.full .nkw #play{flex:1}
+.pband.full .ctrl{display:contents}
+.pband.full .ctrl>*{flex:none;margin:0}
+.pband.full .nkw{display:flex;gap:4px}
 .pband.full.kid .nkw{display:none}
-.pband.full .songbtn{width:100%;min-height:42px;padding:3px 6px;gap:6px}
-.pband.full .songbtn .st{min-width:0}.pband.full .songbtn b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pband.full .seg{display:flex}.pband.full .seg[hidden]{display:none}.pband.full .seg button{flex:1;min-height:34px;font-size:13px;padding:2px 4px}
-.pband.full .qr{display:flex;flex-wrap:wrap;gap:2px 6px;padding:4px 8px;min-height:0}
-.pband.full .qr .ql{display:block;flex-basis:100%;font-size:12px}
-.pband.full .qr input{flex:1;width:auto;min-width:0}
-.pband.full .btn,.pband.full .chk{font:600 14px/1.15 system-ui,sans-serif;min-height:38px;padding:4px 8px}
-.pband.full .more{flex-direction:column;align-items:flex-start;gap:4px;padding:6px}
+.pband.full .btn,.pband.full .chk{font:600 13px/1.1 system-ui,sans-serif;min-height:34px;padding:2px 9px}
+.pband.full:not(.setopen) .qr.qw,.pband.full:not(.setopen) .cal{display:none}
+.pband.full.kid .seg{display:none}
+.pband.full .songbtn{flex:0 1 190px;min-width:120px;min-height:34px;padding:2px 6px;gap:6px}
+.pband.full .songbtn .sdot{width:24px;height:24px}
+.pband.full .songbtn .st{min-width:0}.pband.full .songbtn b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pband.full .seg button{min-height:34px;font-size:12px;padding:2px 7px}
+.pband.full .qr{display:flex;align-items:center;gap:4px;padding:0 8px;min-height:34px;border-radius:10px}
+.pband.full .qr .ql{display:inline;font-size:12px}
+.pband.full .qr input{width:clamp(60px,8vw,96px)}
+.pband.full .qr b{font-size:13px;min-width:2.6em}
+.pband.full #moreBtn{margin-left:auto}
+.pband.full .more{position:absolute;top:100%;right:6px;left:auto;z-index:30;display:none;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px;max-height:70vh;overflow:auto;background:#0b1410;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);width:auto;flex-basis:auto}
+.pband.full .more.open{display:flex}
+.pband.full .more .chk{min-height:30px;padding:2px 4px;width:100%;justify-content:flex-start;gap:8px}
+.pband.full .more .chk input{width:20px;height:20px;flex:none;margin:0}
+.pband.full .more{flex-wrap:nowrap}
 .pband.full .more .rng{display:none}
-.pband.full .micp{flex-direction:column;align-items:stretch;margin:0;padding:6px;gap:4px}
-.pband.full .micp>.chk{display:none}
-.pband.full .micp .meter{width:100%}
-.pband.full .micp .micerr{font-size:12px}
-.pband.full .kidp{flex-direction:column;align-items:stretch;flex-wrap:nowrap;overflow:visible;margin:0;padding:6px;gap:6px}
-.pband.full .kidp .kstars{display:none}
-.pband.full .kidp .btn{width:100%}
-.pband.full .cal{flex-direction:column;align-items:stretch;margin:0;padding:4px;gap:4px}
+.pband.full .micp{margin:0;padding:0 8px;min-height:34px;gap:6px;flex-wrap:nowrap;border-radius:10px}
+.pband.full .micp .heard{font-size:18px;min-width:2.2em}
+.pband.full .micp .meter{width:70px}
+.pband.full .micp>.chk,.pband.full .micp .hf2{display:none}
+.pband.full .micp .micerr:empty{display:none}
+.pband.full .micp .micerr{font-size:12px;max-width:40vw}
+.pband.full .kidp{order:5;flex:1 1 auto;flex-wrap:nowrap;overflow:visible;margin:0;padding:0;gap:4px;background:none;border:0}
+.pband.full .kidp .kstars,.pband.full .kidp .chk,.pband.full .kidp .ktip{display:none}
+.pband.full .kidp .btn{min-height:34px;font-size:14px;padding:2px 10px}
+.pband.full .cal{order:6;flex:none;margin:0;padding:0;gap:4px;border:0;background:none}
 .pband.full .cal .cg:first-child,.pband.full .cal p,.pband.full .cal p.warn{display:none}
-.pband.full .cal .cg{justify-content:space-between;font-size:13px}
+.pband.full .cal .cg{font-size:12px;gap:4px}
 .pband.full .cal .cg .btn{min-height:34px;padding:2px 8px}
-.pband.full .lane{min-height:60px}
-.pband.full .kar,.pband.full.kid .kar{min-height:0;font-size:clamp(16px,2.4vw,22px);padding:2px 8px 3px}
+.pband.full .cal b{font-size:14px}
+.pband.full .micp{order:7}
+.pband.full .housing{flex:1 1 auto;min-height:0;border-radius:0;padding:0 0 3px}
+.pband.full .kar,.pband.full.kid .kar{min-height:0;font-size:clamp(15px,2.2vw,20px);padding:1px 8px 2px;line-height:1.25}
 .pband.full .kar .l2{display:none}
-.pband.full .side .pet{display:none;position:fixed;right:0;bottom:0;top:auto;left:auto;width:clamp(150px,21vw,200px);padding:4px 6px 6px;background:#050a08;border-left:1px solid #1d2b24;border-top:1px solid #1d2b24;z-index:9}
-.pband.full.kid .side{padding-bottom:var(--petH,150px)}
-.pband.full .kidp{order:-1}
+.pband.full.kid .kar{padding-left:clamp(78px,10vw,96px)}
+.pband.full .lane{min-height:60px}
+.pband.full .hud{left:auto;right:8px}
+.pband.full .side .pet{display:none;position:absolute;left:4px;top:2px;right:auto;width:clamp(70px,9vw,88px);z-index:12;pointer-events:auto}
 .pband.full.kid .side .pet{display:block}
-.pband.full .side .pet .petsvg{width:74px;margin:0 auto}
-.pband.full .side .pbub{position:static;display:block;white-space:normal;text-align:center;margin:4px 2px 0;border-radius:12px;transform-origin:center top;font-size:14px}
+.pband.full .side .pbub{position:fixed;left:6px;right:auto;top:calc(var(--sideH,100px) + 4px);z-index:12;white-space:nowrap;border-radius:4px 14px 14px 14px;transform-origin:left top;font-size:14px}
 }
 </style>
 <section class="pband" id="pband" aria-label="Zongora">
@@ -359,7 +391,7 @@ body.lock{overflow:hidden}
       <span class="nkw"><button class="btn go" id="play">▶ Indítás</button>
       <button class="btn" id="again" aria-label="Elölről">↺</button></span>
       <label class="rng qr" title="Tempó"><span class="ql">Tempó</span><input id="tempo2" type="range" min="40" max="120" step="5" value="70" aria-label="Tempó"><b id="tv2">70%</b></label>
-      <label class="rng qr" title="Billentyűk szélessége"><span class="ql">↔ Billentyű</span><input id="kw" type="range" min="3" max="22" step="0.1" value="8" dir="rtl" aria-label="Billentyűk szélessége (jobbra = szélesebb)"><b id="kwv">auto</b></label>
+      <label class="rng qr qw" title="Billentyűk szélessége"><span class="ql">↔ Billentyű</span><input id="kw" type="range" min="3" max="22" step="0.1" value="8" dir="rtl" aria-label="Billentyűk szélessége (jobbra = szélesebb)"><b id="kwv">auto</b></label>
       <button class="btn" id="kidBtn" aria-pressed="false">Gyerek mód</button>
       <button class="btn" id="mic" aria-pressed="false">Mikrofon</button>
       <button class="btn" id="full">⛶ <span class="lbl">Teljes képernyő</span></button>
@@ -404,7 +436,7 @@ body.lock{overflow:hidden}
     </div>
     </div>
     <div class="housing">
-      <div class="pet" id="pet" data-e="open" data-m="smile" data-a="idle"><svg viewBox="0 0 120 120" class="petsvg" aria-hidden="true"> <g class="pb">  <g class="tail"><path d="M84 92 C104 92 110 74 102 62 C98 56 92 60 96 66 C100 74 96 84 82 84Z" fill="#ffb26b"/><path d="M101 63 C99 58 94 58 95 64Z" fill="#fff4e6"/></g>  <ellipse cx="60" cy="92" rx="28" ry="22" fill="#ffb26b"/><ellipse cx="60" cy="97" rx="16" ry="14" fill="#fff4e6"/>  <g class="arms"><g class="armL"><ellipse cx="38" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="38" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g><g class="armR"><ellipse cx="82" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="82" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g></g>  <g class="head">   <g class="earL"><path d="M28 40 L30 10 L52 28Z" fill="#ffb26b"/><path d="M33 34 L34 17 L46 28Z" fill="#ff8fa3"/></g>   <g class="earR"><path d="M92 40 L90 10 L68 28Z" fill="#ffb26b"/><path d="M87 34 L86 17 L74 28Z" fill="#ff8fa3"/></g>   <ellipse cx="60" cy="50" rx="36" ry="30" fill="#ffb26b"/>   <path d="M50 22 Q54 30 52 36 M60 20 Q60 29 60 34 M70 22 Q66 30 68 36" stroke="#e8893d" stroke-width="3" fill="none" stroke-linecap="round"/>   <ellipse cx="60" cy="62" rx="20" ry="13" fill="#fff4e6"/>   <g class="cheek"><ellipse cx="36" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/><ellipse cx="84" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/></g>   <g class="ex e-open"><g class="blink"><ellipse cx="46" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><ellipse cx="74" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><circle cx="48" cy="45" r="2.4" fill="#fff"/><circle cx="76" cy="45" r="2.4" fill="#fff"/></g></g>   <g class="ex e-happy"><path d="M39 50 Q46 40 53 50 M67 50 Q74 40 81 50" stroke="#2b1d14" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>   <g class="ex e-closed"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>   <g class="ex e-wide"><circle cx="46" cy="47" r="8.5" fill="#fff"/><circle cx="74" cy="47" r="8.5" fill="#fff"/><circle cx="46" cy="48" r="5" fill="#2b1d14"/><circle cx="74" cy="48" r="5" fill="#2b1d14"/><circle cx="47.5" cy="46" r="1.8" fill="#fff"/><circle cx="75.5" cy="46" r="1.8" fill="#fff"/></g>   <g class="ex e-star"><path d="M46 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z M74 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#ffd93d" stroke="#e8a400" stroke-width="1"/></g>   <g class="ex e-sad"><ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><circle cx="47.5" cy="47.5" r="2" fill="#fff"/><circle cx="75.5" cy="47.5" r="2" fill="#fff"/><path d="M38 38 L52 42 M82 38 L68 42" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/></g>   <g class="ex e-cry"><path d="M39 48 Q46 43 53 48 M67 48 Q74 43 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="tear" d="M42 52 q-4 8 0 10 q4 -2 0 -10z M78 52 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g>   <path d="M56 56 L64 56 L60 60Z" fill="#ff6f8a"/>   <g class="mx m-smile"><path d="M52 62 Q56 67 60 62 Q64 67 68 62" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-big"><path d="M50 62 Q60 62 70 62 Q68 76 60 76 Q52 76 50 62Z" fill="#7a2a2a"/><path d="M54 70 Q60 66 66 70 Q63 75 60 75 Q57 75 54 70Z" fill="#ff6f8a"/></g>   <g class="mx m-o"><ellipse cx="60" cy="67" rx="4.5" ry="5.5" fill="#7a2a2a"/></g>   <g class="mx m-sad"><path d="M52 69 Q60 62 68 69" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-puff"><ellipse cx="60" cy="65" rx="7" ry="3.5" fill="#2b1d14"/><circle cx="40" cy="62" r="7" fill="#ffc48c"/><circle cx="80" cy="62" r="7" fill="#ffc48c"/></g>   <g class="mx m-wavy"><path d="M51 66 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#2b1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>   <path d="M26 56 L12 52 M26 61 L12 63 M94 56 L108 52 M94 61 L108 63" stroke="#e8893d" stroke-width="1.6" stroke-linecap="round"/>  </g> </g> <g class="fx fx-hearts"><path d="M14 30 c-4 -6 -12 -1 -6 5 l6 5 6 -5 c6 -6 -2 -11 -6 -5z" fill="#ff5a7a"/><path d="M104 20 c-3 -5 -10 -1 -5 4 l5 4 5 -4 c5 -5 -2 -9 -5 -4z" fill="#ff5a7a"/></g> <g class="fx fx-notes"><text x="6" y="28" font-size="20" fill="#ffd93d">♪</text><text x="98" y="22" font-size="18" fill="#7cc7ff">♫</text></g> <g class="fx fx-spark"><path d="M12 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd93d"/><path d="M104 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/><path d="M108 50 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#ffd93d"/></g> <g class="fx fx-zzz"><text x="88" y="24" font-size="14" font-weight="800" fill="#cfe">z</text><text x="98" y="14" font-size="18" font-weight="800" fill="#cfe">Z</text></g> <g class="fx fx-sweat"><path d="M96 30 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g> <g class="fx fx-q"><text x="94" y="26" font-size="22" font-weight="900" fill="#ffd93d">?</text></g></svg><div class="pbub" id="pbub"></div></div>
+      <div class="pet" id="pet" data-e="open" data-m="smile" data-a="idle"><svg viewBox="0 0 120 120" class="petsvg" aria-hidden="true"> <g class="pb">  <g class="tail"><path d="M84 92 C104 92 110 74 102 62 C98 56 92 60 96 66 C100 74 96 84 82 84Z" fill="#ffb26b"/><path d="M101 63 C99 58 94 58 95 64Z" fill="#fff4e6"/></g>  <ellipse cx="60" cy="92" rx="28" ry="22" fill="#ffb26b"/><ellipse cx="60" cy="97" rx="16" ry="14" fill="#fff4e6"/>  <g class="arms"><g class="armL"><ellipse cx="38" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="38" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g><g class="armR"><ellipse cx="82" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="82" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g></g>  <g class="head">   <g class="earL"><path d="M28 40 L30 10 L52 28Z" fill="#ffb26b"/><path d="M33 34 L34 17 L46 28Z" fill="#ff8fa3"/></g>   <g class="earR"><path d="M92 40 L90 10 L68 28Z" fill="#ffb26b"/><path d="M87 34 L86 17 L74 28Z" fill="#ff8fa3"/></g>   <ellipse cx="60" cy="50" rx="36" ry="30" fill="#ffb26b"/>   <path d="M50 22 Q54 30 52 36 M60 20 Q60 29 60 34 M70 22 Q66 30 68 36" stroke="#e8893d" stroke-width="3" fill="none" stroke-linecap="round"/>   <ellipse cx="60" cy="62" rx="20" ry="13" fill="#fff4e6"/>   <g class="cheek"><ellipse cx="36" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/><ellipse cx="84" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/></g>   <g class="ex e-open"><g class="blink"><ellipse cx="46" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><ellipse cx="74" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><circle cx="48" cy="45" r="2.4" fill="#fff"/><circle cx="76" cy="45" r="2.4" fill="#fff"/></g></g>   <g class="ex e-happy"><path d="M39 50 Q46 40 53 50 M67 50 Q74 40 81 50" stroke="#2b1d14" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>   <g class="ex e-closed"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>   <g class="ex e-wide"><circle cx="46" cy="47" r="8.5" fill="#fff"/><circle cx="74" cy="47" r="8.5" fill="#fff"/><circle cx="46" cy="48" r="5" fill="#2b1d14"/><circle cx="74" cy="48" r="5" fill="#2b1d14"/><circle cx="47.5" cy="46" r="1.8" fill="#fff"/><circle cx="75.5" cy="46" r="1.8" fill="#fff"/></g>   <g class="ex e-star"><path d="M46 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z M74 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#ffd93d" stroke="#e8a400" stroke-width="1"/></g>   <g class="ex e-sad"><ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><circle cx="47.5" cy="47.5" r="2" fill="#fff"/><circle cx="75.5" cy="47.5" r="2" fill="#fff"/><path d="M38 38 L52 42 M82 38 L68 42" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/></g>   <g class="ex e-heart"><path d="M46 56 c-10 -7 -9 -15 -3.5 -15 c2 0 3 1.5 3.5 3 c.5 -1.5 1.5 -3 3.5 -3 c5.5 0 6.5 8 -3.5 15z M74 56 c-10 -7 -9 -15 -3.5 -15 c2 0 3 1.5 3.5 3 c.5 -1.5 1.5 -3 3.5 -3 c5.5 0 6.5 8 -3.5 15z" fill="#ff4f7b"/></g><g class="ex e-spiral"><path d="M46 48 m0 0 a1.5 1.5 0 0 1 3 0 a3 3 0 0 1 -6 0 a4.5 4.5 0 0 1 9 0 a6 6 0 0 1 -12 0 M74 48 m0 0 a1.5 1.5 0 0 1 3 0 a3 3 0 0 1 -6 0 a4.5 4.5 0 0 1 9 0 a6 6 0 0 1 -12 0" stroke="#2b1d14" stroke-width="2" fill="none" stroke-linecap="round"/></g><g class="ex e-wink"><ellipse cx="46" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><circle cx="48" cy="45" r="2.4" fill="#fff"/><path d="M67 49 Q74 43 81 49" stroke="#2b1d14" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g class="ex e-cry"><path d="M39 48 Q46 43 53 48 M67 48 Q74 43 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="tear" d="M42 52 q-4 8 0 10 q4 -2 0 -10z M78 52 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g>   <path d="M56 56 L64 56 L60 60Z" fill="#ff6f8a"/>   <g class="mx m-smile"><path d="M52 62 Q56 67 60 62 Q64 67 68 62" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-big"><path d="M50 62 Q60 62 70 62 Q68 76 60 76 Q52 76 50 62Z" fill="#7a2a2a"/><path d="M54 70 Q60 66 66 70 Q63 75 60 75 Q57 75 54 70Z" fill="#ff6f8a"/></g>   <g class="mx m-o"><ellipse cx="60" cy="67" rx="4.5" ry="5.5" fill="#7a2a2a"/></g>   <g class="mx m-sad"><path d="M52 69 Q60 62 68 69" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-puff"><ellipse cx="60" cy="65" rx="7" ry="3.5" fill="#2b1d14"/><circle cx="40" cy="62" r="7" fill="#ffc48c"/><circle cx="80" cy="62" r="7" fill="#ffc48c"/></g>   <g class="mx m-wavy"><path d="M51 66 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#2b1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>   <path d="M26 56 L12 52 M26 61 L12 63 M94 56 L108 52 M94 61 L108 63" stroke="#e8893d" stroke-width="1.6" stroke-linecap="round"/>  </g> </g> <g class="fx fx-hearts"><path d="M14 30 c-4 -6 -12 -1 -6 5 l6 5 6 -5 c6 -6 -2 -11 -6 -5z" fill="#ff5a7a"/><path d="M104 20 c-3 -5 -10 -1 -5 4 l5 4 5 -4 c5 -5 -2 -9 -5 -4z" fill="#ff5a7a"/></g> <g class="fx fx-notes"><text x="6" y="28" font-size="20" fill="#ffd93d">♪</text><text x="98" y="22" font-size="18" fill="#7cc7ff">♫</text></g> <g class="fx fx-spark"><path d="M12 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd93d"/><path d="M104 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/><path d="M108 50 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#ffd93d"/></g> <g class="fx fx-zzz"><text x="88" y="24" font-size="14" font-weight="800" fill="#cfe">z</text><text x="98" y="14" font-size="18" font-weight="800" fill="#cfe">Z</text></g> <g class="fx fx-sweat"><path d="M96 30 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g> <g class="fx fx-q"><text x="94" y="26" font-size="22" font-weight="900" fill="#ffd93d">?</text></g></svg><div class="pbub" id="pbub"></div></div>
       <div class="kar" id="kar" aria-live="off"></div>
       <div class="board" id="board">
         <div class="lane" id="lane"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="hud" id="hud" hidden></div><div class="judge" id="judge"></div><div class="msg" id="msg">Nyomd meg az Indítást!</div></div>
@@ -1069,7 +1101,11 @@ function endHold(silent){const h=HOLD;if(!h)return;HOLD=null;const k=keyEl[h.m];
 function holdTick(){if(HOLD&&(performance.now()-HOLD.t0)/1000>=HOLD.need)endHold();
   if(!kid)return;const t=performance.now();
   if(playing&&waitOn()&&!demo&&waitIdx===pend&&t-waitT0>2500&&petLookAt!==pend){petLookAt=pend;petEv("look")}
-  if(!playing&&t-petLast>20000&&$("pet").dataset.a!=="sleep"){petBase="sleep";petSet("sleep",undefined,0)}}
+  const pe=$("pet");
+  if(playing&&mel&&pend<mel.notes.length){const g=geo(mel.notes[pend].m);pe.style.setProperty("--lx",g?((g.x+g.w/2-.5)*8).toFixed(1)+"px":"0px")}else pe.style.setProperty("--lx","0px");
+  if(playing&&!demo)pe.style.setProperty("--beat",Math.max(.3,Math.min(1.5,spb()))+"s");
+  if(!playing&&petBase!=="sleep"&&t-petLast>20000){if(pe.dataset.a!=="stretch"&&pe.dataset.f!=="zzz"){petSet("yawn",undefined,1700);petLast=t-20000+1;setTimeout(()=>{if(!playing&&kid){petBase="sleep";petSet("sleep",undefined,0)}},1700)}}
+  else if(!playing&&petBase==="idle"&&t-petLast>6000&&t-petFunT>8000){petFunT=t;petSet(["wink","peek","chase","wave"][Math.floor(Math.random()*4)],Math.random()<.5,1600)}}
 document.addEventListener("pointerup",()=>{if(HOLD&&HOLD.src==="tap")endHold()});
 document.addEventListener("pointercancel",()=>{if(HOLD&&HOLD.src==="tap")endHold()});
 document.addEventListener("keyup",e=>{if(e.key===" "&&HOLD&&HOLD.src==="key")endHold()});
@@ -1078,30 +1114,40 @@ const PST={idle:{e:"open",m:"smile",a:"idle"},look:{e:"wide",m:"o",a:"look",f:"q
   joy:{e:"happy",m:"big",a:"jump",f:"hearts"},dance:{e:"happy",m:"big",a:"dance",f:"notes"},star:{e:"star",m:"big",a:"spin",f:"spark"},
   hold:{e:"wide",m:"puff",a:"hold"},holdok:{e:"happy",m:"big",a:"jump",f:"spark"},short:{e:"wide",m:"o",a:"shake",f:"sweat"},
   oops:{e:"wide",m:"wavy",a:"shake",f:"sweat"},sad:{e:"sad",m:"sad",a:"droop"},cry:{e:"cry",m:"sad",a:"sob"},
-  sleep:{e:"closed",m:"smile",a:"sleep",f:"zzz"},listen:{e:"closed",m:"smile",a:"sway",f:"notes"},cheer:{e:"star",m:"big",a:"jump",f:"hearts spark"}};
+  sleep:{e:"closed",m:"smile",a:"sleep",f:"zzz"},listen:{e:"closed",m:"smile",a:"sway",f:"notes"},cheer:{e:"star",m:"big",a:"jump",f:"hearts spark"},
+  wave:{e:"happy",m:"big",a:"wave"},love:{e:"heart",m:"big",a:"bounce",f:"hearts"},dizzy:{e:"spiral",m:"wavy",a:"wobble",f:"sweat"},wink:{e:"wink",m:"smile",a:"idle"},
+  yawn:{e:"closed",m:"o",a:"stretch"},clap:{e:"happy",m:"big",a:"clap",f:"spark"},groove:{e:"open",m:"smile",a:"nod"},giggle:{e:"happy",m:"big",a:"giggle",f:"hearts"},
+  chase:{e:"wide",m:"smile",a:"chase"},peek:{e:"open",m:"smile",a:"look"}};
 const PTX={ok:["Jó!","Igen!","Ez az!"],happy:["Ügyes!","Szép volt!","Jól nyomtad!"],joy:["Hűha, pontos!","Tökéletes!","Juhú!"],dance:["Táncolok!","Szuper sorozat!","Még, még!"],
   star:["Csillagos!","Zseniális!"],hold:["Tartsd, tartsd!","Még ne engedd el!","Számolj: egy-kettő…"],holdok:["Jól kitartottad!","Pont elég hosszú!","Hű, de szép hosszú!"],
   short:["Kicsit tovább tartsd!","Még tartsd!"],oops:["Hoppá!","Nem ez a hang…","Ó-ó!","Keresd a világítót!"],sad:["Elszaladt…","Lemaradtunk…"],
   cry:["Szomorú vagyok… de próbáljuk újra!","Semmi baj, együtt megy!"],sleep:["Zzz… játszunk?","Elálmosodtam…"],listen:["Hallgasd!","Figyelj jól!"],
-  look:["Várok rád!","Melyiket nyomod?","Nyomd meg a világítót!"],cheer:["Hurrá!","Megcsináltad!","Csillagot kaptál!"]};
-let petBase="idle",petT=0,petStreak=0,petMiss=0,petLast=performance.now(),petBubT=0,petLookAt=-1;
+  look:["Várok rád!","Melyiket nyomod?","Nyomd meg a világítót!"],cheer:["Hurrá!","Megcsináltad!","Csillagot kaptál!"],
+  wave:["Szia!","Játsszunk!"],love:["Imádom!","Ez gyönyörű volt!","Szívecske!"],dizzy:["Szédülök…","Hű, összekeveredtem!"],wink:["Psszt!","Hehe."],
+  yawn:["Ááásít…"],clap:["Taps-taps!","Bravó!","Ez a sor megvan!"],giggle:["Hihi, csikis!","Hihihi!","Ne csiklandozz!"],chase:["Megfogom a farkam!","Hol a farkincám?"],peek:["Mi lesz a következő?","Kukucs!"]};
+let petBase="idle",petT=0,petStreak=0,petMiss=0,petLast=performance.now(),petBubT=0,petLookAt=-1,petWrong=0,petPerf=0,petFunT=0,petSingT=0;
+function petSing(){const e=$("pet");if(!e||!kid)return;e.classList.add("sing");clearTimeout(petSingT);petSingT=setTimeout(()=>e.classList.remove("sing"),180)}
 function petSet(k,talk,dur){const P=PST[k],e=$("pet");if(!e||!P)return;e.dataset.e=P.e;e.dataset.m=P.m;e.dataset.f=P.f||"";e.dataset.a="";void e.offsetWidth;e.dataset.a=P.a;
   if(talk!==false&&PTX[k]){const b=$("pbub");b.textContent=typeof talk==="string"?talk:PTX[k][Math.floor(Math.random()*PTX[k].length)];b.classList.add("show");clearTimeout(petBubT);petBubT=setTimeout(()=>b.classList.remove("show"),1500)}
   clearTimeout(petT);if(dur!==0)petT=setTimeout(()=>petSet(petBase,false,0),dur||1400)}
 function petEv(ev,arg){if(!kid)return;petLast=performance.now();if(petBase==="sleep")petBase="idle";
   switch(ev){
-    case"hit":petMiss=0;petStreak++;petBase=petStreak>=6?"dance":"idle";
+    case"hit":petMiss=0;petWrong=0;petStreak++;petPerf=arg>=100?petPerf+1:0;petBase=petStreak>=6?"dance":playing?"groove":"idle";
       if(petStreak%10===0)petSet("star",petStreak+" jó egymás után!",1800);else if(petStreak===6)petSet("dance",undefined,1600);
+      else if(petPerf===3)petSet("love");
       else if(arg>=100)petSet("joy");else if(arg>=40)petSet("happy",Math.random()<.6);else petSet("ok",Math.random()<.4);break;
-    case"wrong":petStreak=0;petBase="idle";petSet("oops");break;
+    case"wrong":petStreak=0;petPerf=0;petWrong++;petBase=playing?"groove":"idle";petSet(petWrong>=3?"dizzy":"oops",undefined,petWrong>=3?2200:1400);break;
     case"miss":petStreak=0;petMiss++;petBase=petMiss>=3?"sad":"idle";petSet(petMiss>=4?"cry":"sad",undefined,petMiss>=4?2600:1600);break;
     case"hold":petSet("hold",Math.random()<.7,0);break;
-    case"holdok":petSet("holdok");break;
+    case"holdok":petSet(Math.random()<.3?"love":"holdok");break;
     case"short":petSet("short");break;
     case"look":petSet("look",undefined,0);break;
     case"listen":petBase="listen";petSet("listen",undefined,0);break;
-    case"start":petBase="idle";petSet("ok","Kezdjük!",1200);break;
-    case"cheer":petStreak=0;petMiss=0;petBase="idle";petSet("cheer",undefined,2600);break;
+    case"start":petBase="groove";petSet("ok","Kezdjük!",1200);break;
+    case"clap":petStreak=0;petMiss=0;petBase="idle";petSet("clap",undefined,2200);break;
+    case"wave":petBase="idle";petSet("wave",typeof arg==="string"?arg:undefined,2200);break;
+    case"tickle":petSet(Math.random()<.75?"giggle":"chase",undefined,1500);break;
+    case"cheer":petStreak=0;petMiss=0;petWrong=0;petBase="idle";petSet("cheer",undefined,2600);break;
     case"retry":petBase="idle";petSet("cry","Gyakoroljunk még, menni fog!",2400);break}}
 function setOpt(id){seg=null;demo=false;kidLine=0;const o=allOpts().find(x=>x.id===id)||OPTS[0];
   try{const b=build(o.s,o.v,!!o.own);opt=o;mel=b}catch(e){opt=OPTS[0];mel=build(OPTS[0].s,OPTS[0].v)}
@@ -1112,7 +1158,7 @@ function start(){audio();awake(true);if(now>mel.len)reset();playing=true;msg("")
 function pause(){playing=false;$("play").textContent="▶ Folytatás";if(!wantAwake())awake(false)}
 function advance(dt){const N=mel.notes;let nn=now+dt*opt.bpm/60*tempo();
   if(waitOn()){if(pend<N.length&&nn>=N[pend].t){nn=N[pend].t;if(waitIdx!==pend){waitIdx=pend;waitT0=performance.now()}}}
-  else{while(played<N.length&&N[played].t<=nn&&(!seg||played<=seg.b)){if(!micOn||demo)tone(N[played].m,N[played].d*60/opt.bpm/tempo(),demo);played++}pend=played}
+  else{while(played<N.length&&N[played].t<=nn&&(!seg||played<=seg.b)){if(demo)petSing();if(!micOn||demo)tone(N[played].m,N[played].d*60/opt.bpm/tempo(),demo);played++}pend=played}
   now=nn;if(!waitOn()&&!demo)missCheck();
   if(seg){const b=N[seg.b];if(!waitOn()?now>b.t+b.d+.6:pend>seg.b)segEnd();return}
   if(now>mel.len+1){playing=false;$("play").textContent="▶ Még egyszer";
@@ -1196,7 +1242,7 @@ function segEnd(){playing=false;const li=seg.li;
     if(SC.hits<need||acc()<40){pend=played=seg.a;now=mel.notes[seg.a].t-2;petEv("retry");msg(`Majdnem! ${SC.hits}/${cnt} hangot találtál el időben. Próbáld újra: Én jövök!`);$("kTry").classList.add("pulse");return}}
   const st=STARS[opt.id]||(STARS[opt.id]=[]);st[li]=1;store("kd-stars",JSON.stringify(STARS));renderStars();
   const all=Array.from({length:lineCount()},(_,i)=>st[i]).every(Boolean);
-  const p=PRAISE[Math.floor(Math.random()*PRAISE.length)];petEv("cheer");
+  const p=PRAISE[Math.floor(Math.random()*PRAISE.length)];petEv(all?"cheer":"clap");
   if(all){msg(p+" Megtanultad az egész dalt! ★★★");party();say("Szuper! Megtanultad az egész dalt!")}
   else{msg(p+" ★ "+(SC.inputs?SC.pts+" pont, "+acc()+"% · ":"")+"Jöhet a következő sor!");say(p);party(8);setTimeout(()=>{if(!playing&&kid&&seg&&seg.li===li&&li<lineCount()-1){prepLine(li+1);msg(p+" ★ Új sor: először hallgasd meg!")}},1400)}}
 function renderStars(){if(!mel)return;const st=STARS[opt.id]||[];$("kstars").innerHTML=Array.from({length:lineCount()},(_,i)=>`<button data-l="${i}" class="${st[i]?"got":""}${seg&&seg.li===i?" cur":""}" aria-label="${i+1}. sor">${st[i]?"★":"☆"}</button>`).join("")}
@@ -1205,7 +1251,7 @@ function say(t){if(!kid||!$("kSay").checked)return;try{const u=new SpeechSynthes
 const BURSTS=[];
 function burst(m,n){const g=geo(m);if(!g)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=.25+Math.random()*.5;BURSTS.push({x:g.x+g.w/2,y:1,vx:Math.cos(a)*v*.25,vy:-Math.abs(Math.sin(a))*v-.3,t:0,c:COL[m%12]})}}
 function party(n){for(let i=0;i<(n||40);i++){const a=Math.random()*Math.PI*2,v=.3+Math.random()*.7;BURSTS.push({x:Math.random(),y:.6+Math.random()*.4,vx:Math.cos(a)*v*.2,vy:-Math.abs(Math.sin(a))*v-.2,t:0,c:COL[Math.floor(Math.random()*12)]})}}
-function setKid(on){kid=on;store("kd-kid",on?"1":"0");$("pband").classList.toggle("kid",on);$("kidBtn").setAttribute("aria-pressed",on);$("kidBtn").textContent=on?"✓ Gyerek mód":"Gyerek mód";if(on){petLast=performance.now();petBase="idle";setTimeout(()=>petSet("joy","Szia! Én Cirmi cica vagyok!",2400),300)}
+function setKid(on){kid=on;store("kd-kid",on?"1":"0");$("pband").classList.toggle("kid",on);$("kidBtn").setAttribute("aria-pressed",on);$("kidBtn").textContent=on?"✓ Gyerek mód":"Gyerek mód";if(on){petLast=performance.now();petBase="idle";setTimeout(()=>petEv("wave","Szia! Én Cirmi cica vagyok!"),300)}
   if(on){const w=load("kd-wait");$("wait").checked=w===null?micOn:w==="1";$("only").checked=true;$("names").checked=true;kb.classList.remove("hidenames");keysOn="";layoutKeys();prepLine(kidLine)}
   else{seg=null;demo=false;reset()}}
 
@@ -1281,7 +1327,10 @@ $("stL").onclick=()=>shift(-1);$("stR").onclick=()=>shift(1);$("stA").onclick=()
 $("full").onclick=()=>{const b=$("pband"),on=!b.classList.contains("full");b.classList.toggle("full",on);placePet();document.body.classList.toggle("lock",on);$("full").innerHTML=on?"✕ <span class=lbl>Kilépés</span>":"⛶ <span class=lbl>Teljes képernyő</span>";awake(on||playing);
   try{if(on&&b.requestFullscreen)b.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
 const landMQ=matchMedia("(orientation:landscape)");
-function placePet(){const pet=$("pet"),full=$("pband").classList.contains("full")&&landMQ.matches;if(full){if(pet.parentNode!==$("side"))$("side").appendChild(pet);setTimeout(()=>$("side").style.setProperty("--petH",(pet.offsetHeight+10)+"px"),60)}else{const h=document.querySelector(".housing");if(pet.parentNode!==h)h.prepend(pet)}}
+document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#pet .petsvg")){petEv("tickle")}});
+function sideH(){const sd=$("side");if(sd)$("pband").style.setProperty("--sideH",sd.offsetHeight+"px")}
+try{new ResizeObserver(sideH).observe($("side"))}catch(e){}
+function placePet(){sideH();const pet=$("pet"),full=$("pband").classList.contains("full")&&landMQ.matches;if(full){if(pet.parentNode!==$("side"))$("side").appendChild(pet);setTimeout(()=>$("side").style.setProperty("--petH",(pet.offsetHeight+10)+"px"),60)}else{const h=document.querySelector(".housing");if(pet.parentNode!==h)h.prepend(pet)}}
 try{landMQ.addEventListener("change",placePet)}catch(e){}
 document.addEventListener("fullscreenchange",()=>{setTimeout(placePet,50);if(!document.fullscreenElement&&$("pband").classList.contains("full")){$("pband").classList.remove("full");document.body.classList.remove("lock");$("full").innerHTML="⛶ <span class=lbl>Teljes képernyő</span>"}});
 /* beállítások visszatöltése */
@@ -1373,7 +1422,7 @@ $("pgrid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if
 $("pq").addEventListener("input",renderPicker);
 $("verse").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b||!opt||!opt.song)return;setOpt(opt.song+"-0"+(b.dataset.v==="all"?"a":""))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("picker").hidden)closePicker()});
-{const mb=$("moreBtn"),mo=$("more");const setMore=o=>{mo.classList.toggle("open",o);mb.setAttribute("aria-expanded",String(o));mb.textContent="Beállítások "+(o?"▴":"▾")};
+{const mb=$("moreBtn"),mo=$("more");const setMore=o=>{mo.classList.toggle("open",o);$("pband").classList.toggle("setopen",o);mb.setAttribute("aria-expanded",String(o));mb.textContent="Beállítások "+(o?"▴":"▾")};
  setMore(innerWidth>=900);mb.onclick=()=>setMore(!mo.classList.contains("open"))}
 
 /* ---------- Matricák ---------- */
