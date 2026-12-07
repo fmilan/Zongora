@@ -305,9 +305,53 @@ body.lock{overflow:hidden}
 .pband.full.calmode .ctrl,.pband.full.calmode .cal{padding-left:6px;padding-right:6px}
 .pband.full.calmode .housing{padding:4px 0 8px;border-radius:0}
 .pband.full.calmode .lane{border-radius:0}
+
+.side{display:contents}
+@media (orientation:landscape){
+.pband.full{padding:0}
+.pband.full .stage{display:flex;flex-direction:row-reverse;height:100%;min-height:0}
+.pband.full .side{display:flex;flex-direction:column;gap:6px;width:clamp(150px,21vw,200px);flex:none;overflow-y:auto;overflow-x:hidden;padding:6px;background:#050a08;border-left:1px solid #1d2b24;scrollbar-width:thin}
+.pband.full .side *{font-family:system-ui,sans-serif}
+.pband.full .housing{flex:1 1 auto;min-width:0;border-radius:0;padding:2px 0 4px}
+.pband.full .ctrl{position:static;flex-direction:column;align-items:stretch;flex-wrap:nowrap;overflow:visible;margin:0;padding:0;box-shadow:none;background:none;gap:6px}
+.pband.full .ctrl:has(.more.open){flex-wrap:nowrap}
+.pband.full .ctrl>*{flex:none;width:100%;max-width:none;margin:0}
+.pband.full .nkw{display:flex;gap:6px}.pband.full .nkw #play{flex:1}
+.pband.full.kid .nkw{display:none}
+.pband.full .songbtn{width:100%;min-height:42px;padding:3px 6px;gap:6px}
+.pband.full .songbtn .st{min-width:0}.pband.full .songbtn b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pband.full .seg{display:flex}.pband.full .seg[hidden]{display:none}.pband.full .seg button{flex:1;min-height:34px;font-size:13px;padding:2px 4px}
+.pband.full .qr{display:flex;flex-wrap:wrap;gap:2px 6px;padding:4px 8px;min-height:0}
+.pband.full .qr .ql{display:block;flex-basis:100%;font-size:12px}
+.pband.full .qr input{flex:1;width:auto;min-width:0}
+.pband.full .btn,.pband.full .chk{font:600 14px/1.15 system-ui,sans-serif;min-height:38px;padding:4px 8px}
+.pband.full .more{flex-direction:column;align-items:flex-start;gap:4px;padding:6px}
+.pband.full .more .rng{display:none}
+.pband.full .micp{flex-direction:column;align-items:stretch;margin:0;padding:6px;gap:4px}
+.pband.full .micp>.chk{display:none}
+.pband.full .micp .meter{width:100%}
+.pband.full .micp .micerr{font-size:12px}
+.pband.full .kidp{flex-direction:column;align-items:stretch;flex-wrap:nowrap;overflow:visible;margin:0;padding:6px;gap:6px}
+.pband.full .kidp .kstars{display:none}
+.pband.full .kidp .btn{width:100%}
+.pband.full .cal{flex-direction:column;align-items:stretch;margin:0;padding:4px;gap:4px}
+.pband.full .cal .cg:first-child,.pband.full .cal p,.pband.full .cal p.warn{display:none}
+.pband.full .cal .cg{justify-content:space-between;font-size:13px}
+.pband.full .cal .cg .btn{min-height:34px;padding:2px 8px}
+.pband.full .lane{min-height:60px}
+.pband.full .kar,.pband.full.kid .kar{min-height:0;font-size:clamp(16px,2.4vw,22px);padding:2px 8px 3px}
+.pband.full .kar .l2{display:none}
+.pband.full .side .pet{display:none;position:fixed;right:0;bottom:0;top:auto;left:auto;width:clamp(150px,21vw,200px);padding:4px 6px 6px;background:#050a08;border-left:1px solid #1d2b24;border-top:1px solid #1d2b24;z-index:9}
+.pband.full.kid .side{padding-bottom:var(--petH,150px)}
+.pband.full .kidp{order:-1}
+.pband.full.kid .side .pet{display:block}
+.pband.full .side .pet .petsvg{width:74px;margin:0 auto}
+.pband.full .side .pbub{position:static;display:block;white-space:normal;text-align:center;margin:4px 2px 0;border-radius:12px;transform-origin:center top;font-size:14px}
+}
 </style>
 <section class="pband" id="pband" aria-label="Zongora">
   <div class="stage">
+    <div class="side" id="side">
     <div class="ctrl">
       <select id="opt" aria-label="Dallam" hidden></select>
       <button class="songbtn" id="pick" aria-haspopup="dialog"><span class="sdot" id="pickC"></span><span class="st"><b id="pickT">Dal</b><small id="pickS"></small></span><span class="car">▾</span></button>
@@ -357,6 +401,7 @@ body.lock{overflow:hidden}
         <button class="btn sm" id="stA">Auto</button></span>
       <p>1. Fektesd a telefont fekve a billentyűk fölé, a <b>bal szélét</b> a valódi <b id="stv2">C4</b> billentyű bal széléhez. 2. Számold meg, hány valódi fehér billentyű van a telefon alatt, és állítsd be ugyanennyire. 3. Finomíts ±0,1-gyel, amíg a vonalak egybeesnek. A beállítást megjegyzi.</p>
       <p id="calmsg"></p>
+    </div>
     </div>
     <div class="housing">
       <div class="pet" id="pet" data-e="open" data-m="smile" data-a="idle"><svg viewBox="0 0 120 120" class="petsvg" aria-hidden="true"> <g class="pb">  <g class="tail"><path d="M84 92 C104 92 110 74 102 62 C98 56 92 60 96 66 C100 74 96 84 82 84Z" fill="#ffb26b"/><path d="M101 63 C99 58 94 58 95 64Z" fill="#fff4e6"/></g>  <ellipse cx="60" cy="92" rx="28" ry="22" fill="#ffb26b"/><ellipse cx="60" cy="97" rx="16" ry="14" fill="#fff4e6"/>  <g class="arms"><g class="armL"><ellipse cx="38" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="38" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g><g class="armR"><ellipse cx="82" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="82" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g></g>  <g class="head">   <g class="earL"><path d="M28 40 L30 10 L52 28Z" fill="#ffb26b"/><path d="M33 34 L34 17 L46 28Z" fill="#ff8fa3"/></g>   <g class="earR"><path d="M92 40 L90 10 L68 28Z" fill="#ffb26b"/><path d="M87 34 L86 17 L74 28Z" fill="#ff8fa3"/></g>   <ellipse cx="60" cy="50" rx="36" ry="30" fill="#ffb26b"/>   <path d="M50 22 Q54 30 52 36 M60 20 Q60 29 60 34 M70 22 Q66 30 68 36" stroke="#e8893d" stroke-width="3" fill="none" stroke-linecap="round"/>   <ellipse cx="60" cy="62" rx="20" ry="13" fill="#fff4e6"/>   <g class="cheek"><ellipse cx="36" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/><ellipse cx="84" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/></g>   <g class="ex e-open"><g class="blink"><ellipse cx="46" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><ellipse cx="74" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><circle cx="48" cy="45" r="2.4" fill="#fff"/><circle cx="76" cy="45" r="2.4" fill="#fff"/></g></g>   <g class="ex e-happy"><path d="M39 50 Q46 40 53 50 M67 50 Q74 40 81 50" stroke="#2b1d14" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>   <g class="ex e-closed"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>   <g class="ex e-wide"><circle cx="46" cy="47" r="8.5" fill="#fff"/><circle cx="74" cy="47" r="8.5" fill="#fff"/><circle cx="46" cy="48" r="5" fill="#2b1d14"/><circle cx="74" cy="48" r="5" fill="#2b1d14"/><circle cx="47.5" cy="46" r="1.8" fill="#fff"/><circle cx="75.5" cy="46" r="1.8" fill="#fff"/></g>   <g class="ex e-star"><path d="M46 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z M74 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#ffd93d" stroke="#e8a400" stroke-width="1"/></g>   <g class="ex e-sad"><ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><circle cx="47.5" cy="47.5" r="2" fill="#fff"/><circle cx="75.5" cy="47.5" r="2" fill="#fff"/><path d="M38 38 L52 42 M82 38 L68 42" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/></g>   <g class="ex e-cry"><path d="M39 48 Q46 43 53 48 M67 48 Q74 43 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="tear" d="M42 52 q-4 8 0 10 q4 -2 0 -10z M78 52 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g>   <path d="M56 56 L64 56 L60 60Z" fill="#ff6f8a"/>   <g class="mx m-smile"><path d="M52 62 Q56 67 60 62 Q64 67 68 62" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-big"><path d="M50 62 Q60 62 70 62 Q68 76 60 76 Q52 76 50 62Z" fill="#7a2a2a"/><path d="M54 70 Q60 66 66 70 Q63 75 60 75 Q57 75 54 70Z" fill="#ff6f8a"/></g>   <g class="mx m-o"><ellipse cx="60" cy="67" rx="4.5" ry="5.5" fill="#7a2a2a"/></g>   <g class="mx m-sad"><path d="M52 69 Q60 62 68 69" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-puff"><ellipse cx="60" cy="65" rx="7" ry="3.5" fill="#2b1d14"/><circle cx="40" cy="62" r="7" fill="#ffc48c"/><circle cx="80" cy="62" r="7" fill="#ffc48c"/></g>   <g class="mx m-wavy"><path d="M51 66 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#2b1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>   <path d="M26 56 L12 52 M26 61 L12 63 M94 56 L108 52 M94 61 L108 63" stroke="#e8893d" stroke-width="1.6" stroke-linecap="round"/>  </g> </g> <g class="fx fx-hearts"><path d="M14 30 c-4 -6 -12 -1 -6 5 l6 5 6 -5 c6 -6 -2 -11 -6 -5z" fill="#ff5a7a"/><path d="M104 20 c-3 -5 -10 -1 -5 4 l5 4 5 -4 c5 -5 -2 -9 -5 -4z" fill="#ff5a7a"/></g> <g class="fx fx-notes"><text x="6" y="28" font-size="20" fill="#ffd93d">♪</text><text x="98" y="22" font-size="18" fill="#7cc7ff">♫</text></g> <g class="fx fx-spark"><path d="M12 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd93d"/><path d="M104 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/><path d="M108 50 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#ffd93d"/></g> <g class="fx fx-zzz"><text x="88" y="24" font-size="14" font-weight="800" fill="#cfe">z</text><text x="98" y="14" font-size="18" font-weight="800" fill="#cfe">Z</text></g> <g class="fx fx-sweat"><path d="M96 30 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g> <g class="fx fx-q"><text x="94" y="26" font-size="22" font-weight="900" fill="#ffd93d">?</text></g></svg><div class="pbub" id="pbub"></div></div>
@@ -1233,9 +1278,12 @@ $("calon").onchange=()=>{saveChk("calon");calStart=null;layoutKeys()};
 $("cal").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;calCount=Math.round(Math.max(3,Math.min(22,calCount+ +b.dataset.c))*10)/10;store("kd-cnt",calCount);layoutKeys()});
 const shift=d=>{let m=LO+d;while(isB(m))m+=d;if(m<FULL_LO||m>FULL_HI)return;calStart=m;layoutKeys()};
 $("stL").onclick=()=>shift(-1);$("stR").onclick=()=>shift(1);$("stA").onclick=()=>{calStart=null;layoutKeys()};
-$("full").onclick=()=>{const b=$("pband"),on=!b.classList.contains("full");b.classList.toggle("full",on);document.body.classList.toggle("lock",on);$("full").innerHTML=on?"✕ <span class=lbl>Kilépés</span>":"⛶ <span class=lbl>Teljes képernyő</span>";awake(on||playing);
+$("full").onclick=()=>{const b=$("pband"),on=!b.classList.contains("full");b.classList.toggle("full",on);placePet();document.body.classList.toggle("lock",on);$("full").innerHTML=on?"✕ <span class=lbl>Kilépés</span>":"⛶ <span class=lbl>Teljes képernyő</span>";awake(on||playing);
   try{if(on&&b.requestFullscreen)b.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&$("pband").classList.contains("full")){$("pband").classList.remove("full");document.body.classList.remove("lock");$("full").innerHTML="⛶ <span class=lbl>Teljes képernyő</span>"}});
+const landMQ=matchMedia("(orientation:landscape)");
+function placePet(){const pet=$("pet"),full=$("pband").classList.contains("full")&&landMQ.matches;if(full){if(pet.parentNode!==$("side"))$("side").appendChild(pet);setTimeout(()=>$("side").style.setProperty("--petH",(pet.offsetHeight+10)+"px"),60)}else{const h=document.querySelector(".housing");if(pet.parentNode!==h)h.prepend(pet)}}
+try{landMQ.addEventListener("change",placePet)}catch(e){}
+document.addEventListener("fullscreenchange",()=>{setTimeout(placePet,50);if(!document.fullscreenElement&&$("pband").classList.contains("full")){$("pband").classList.remove("full");document.body.classList.remove("lock");$("full").innerHTML="⛶ <span class=lbl>Teljes képernyő</span>"}});
 /* beállítások visszatöltése */
 {const t=load("kd-tempo");if(t){$("tempo").value=t;$("tv").textContent=t+"%";$("tempo2").value=t;$("tv2").textContent=t+"%"}
  for(const id of["snd","names","only","calon","wait"]){const v=load("kd-"+id);if(v!==null)$(id).checked=v==="1"}
