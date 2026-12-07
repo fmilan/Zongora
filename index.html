@@ -220,6 +220,51 @@ body.lock{overflow:hidden}
 .hud .cb{color:#ff8a3d}
 .judge{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:3;font:900 clamp(26px,5vw,40px)/1 system-ui,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
 .judge.pop{animation:jpop .75s ease-out}
+.pet{display:none;position:absolute;left:6px;top:6px;z-index:4;width:clamp(78px,15vw,118px);pointer-events:none}
+.kid .pet{display:block}
+.pet .petsvg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.pbub{position:absolute;left:92%;top:4px;white-space:nowrap;padding:5px 10px;border-radius:14px 14px 14px 4px;background:#fff;color:#2b1d14;font:800 clamp(13px,2.4vw,17px)/1.1 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.4);opacity:0;transform:scale(.6);transform-origin:left bottom;transition:opacity .15s,transform .15s}
+.pbub.show{opacity:1;transform:scale(1)}
+.pet .ex,.pet .mx,.pet .fx{display:none}
+.pet[data-e=open] .e-open,.pet[data-e=happy] .e-happy,.pet[data-e=closed] .e-closed,.pet[data-e=wide] .e-wide,.pet[data-e=star] .e-star,.pet[data-e=sad] .e-sad,.pet[data-e=cry] .e-cry{display:inline}
+.pet[data-m=smile] .m-smile,.pet[data-m=big] .m-big,.pet[data-m=o] .m-o,.pet[data-m=sad] .m-sad,.pet[data-m=puff] .m-puff,.pet[data-m=wavy] .m-wavy{display:inline}
+.pet[data-f~=hearts] .fx-hearts,.pet[data-f~=notes] .fx-notes,.pet[data-f~=spark] .fx-spark,.pet[data-f~=zzz] .fx-zzz,.pet[data-f~=sweat] .fx-sweat,.pet[data-f~=q] .fx-q{display:inline}
+.pet .fx{animation:pfx 1.2s ease-in-out infinite}
+.pet .pb,.pet .head,.pet .tail,.pet .armL,.pet .armR,.pet .earL,.pet .earR{transform-box:fill-box}
+.pet .pb{transform-origin:50% 100%}.pet .head{transform-origin:50% 90%}.pet .tail{transform-origin:0% 100%;animation:pwag 1.6s ease-in-out infinite}
+.pet .armL{transform-origin:80% 20%}.pet .armR{transform-origin:20% 20%}.pet .earL{transform-origin:80% 100%}.pet .earR{transform-origin:20% 100%}
+.pet .blink{transform-box:fill-box;transform-origin:center;animation:pblink 4s infinite}
+.pet[data-a=idle] .pb{animation:pbreath 2.4s ease-in-out infinite}
+.pet[data-a=bounce] .pb{animation:pbounce .45s ease-out 2}
+.pet[data-a=jump] .pb{animation:pjump .6s cubic-bezier(.3,1.6,.5,1) 2}.pet[data-a=jump] .armL{animation:parmL .3s ease-in-out infinite alternate}.pet[data-a=jump] .armR{animation:parmR .3s ease-in-out infinite alternate}
+.pet[data-a=dance] .pb{animation:pdance .8s ease-in-out infinite}.pet[data-a=dance] .armL{animation:parmL .4s ease-in-out infinite alternate}.pet[data-a=dance] .armR{animation:parmR .4s ease-in-out infinite alternate-reverse}.pet[data-a=dance] .tail{animation-duration:.5s}
+.pet[data-a=spin] .pb{animation:pspin .9s ease-in-out 1}.pet[data-a=spin] .armL,.pet[data-a=spin] .armR{transform:rotate(0)}
+.pet[data-a=shake] .pb{animation:pshake .4s ease-in-out 1}
+.pet[data-a=droop] .pb{transform:translateY(4px) scaleY(.95)}.pet[data-a=droop] .earL{transform:rotate(-28deg)}.pet[data-a=droop] .earR{transform:rotate(28deg)}.pet[data-a=droop] .tail{animation:none;transform:rotate(30deg)}
+.pet[data-a=sob] .pb{animation:psob .5s ease-in-out infinite}.pet[data-a=sob] .earL{transform:rotate(-30deg)}.pet[data-a=sob] .earR{transform:rotate(30deg)}.pet[data-a=sob] .tear{animation:ptear .8s ease-in infinite}
+.pet[data-a=hold] .pb{animation:phold .25s ease-in-out infinite}.pet[data-a=hold] .armL{transform:rotate(-40deg)}.pet[data-a=hold] .armR{transform:rotate(40deg)}
+.pet[data-a=sleep] .pb{animation:pbreath 3.6s ease-in-out infinite}.pet[data-a=sleep] .head{transform:rotate(-8deg)}.pet[data-a=sleep] .tail{animation:none}
+.pet[data-a=sway] .head{animation:psway 1.2s ease-in-out infinite}
+.pet[data-a=look] .head{animation:plook 1.6s ease-in-out infinite}.pet[data-a=look] .earL,.pet[data-a=look] .earR{animation:pear .8s ease-in-out infinite alternate}
+@keyframes pbreath{50%{transform:scaleY(1.03)}}
+@keyframes pblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes pwag{50%{transform:rotate(-14deg)}}
+@keyframes pbounce{40%{transform:translateY(-10px) scaleY(1.04)}70%{transform:translateY(0) scaleY(.94)}}
+@keyframes pjump{30%{transform:translateY(-26px) scale(1.06)}60%{transform:translateY(0) scaleY(.9)}}
+@keyframes parmL{to{transform:rotate(-120deg)}}@keyframes parmR{to{transform:rotate(120deg)}}
+@keyframes pdance{25%{transform:rotate(-8deg) translateY(-4px)}75%{transform:rotate(8deg) translateY(-4px)}}
+@keyframes pspin{50%{transform:translateY(-22px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@keyframes pshake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes psob{50%{transform:translateY(2px) scaleY(.96)}}
+@keyframes ptear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes phold{50%{transform:scale(1.04,.97)}}
+@keyframes psway{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes plook{30%{transform:translate(-3px,3px) rotate(-6deg)}70%{transform:translate(3px,3px) rotate(6deg)}}
+@keyframes pear{to{transform:rotate(-10deg)}}
+@keyframes pfx{50%{transform:translateY(-4px);opacity:.75}}
+.k.good{box-shadow:0 0 26px 10px #5ad65a;z-index:3}
+.k.hold{box-shadow:0 0 22px 8px var(--c);filter:brightness(1.15)}
+@media (prefers-reduced-motion:reduce){.pet *{animation:none!important}}
 @keyframes jpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(.95)}}
 .k.bad{background:#ff4d4d!important;animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
@@ -292,12 +337,12 @@ body.lock{overflow:hidden}
     <div class="housing">
       <div class="kar" id="kar" aria-live="off"></div>
       <div class="board" id="board">
-        <div class="lane" id="lane"><canvas id="cv"></canvas><div class="micnote" id="micnote"></div><div class="toast" id="toast"></div><div class="hud" id="hud" hidden></div><div class="judge" id="judge"></div><div class="msg" id="msg">Nyomd meg az Indítást!</div></div>
+        <div class="lane" id="lane"><canvas id="cv"></canvas><div class="micnote" id="micnote"></div><div class="pet" id="pet" data-e="open" data-m="smile" data-a="idle"><svg viewBox="0 0 120 120" class="petsvg" aria-hidden="true"> <g class="pb">  <g class="tail"><path d="M84 92 C104 92 110 74 102 62 C98 56 92 60 96 66 C100 74 96 84 82 84Z" fill="#ffb26b"/><path d="M101 63 C99 58 94 58 95 64Z" fill="#fff4e6"/></g>  <ellipse cx="60" cy="92" rx="28" ry="22" fill="#ffb26b"/><ellipse cx="60" cy="97" rx="16" ry="14" fill="#fff4e6"/>  <g class="arms"><g class="armL"><ellipse cx="38" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="38" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g><g class="armR"><ellipse cx="82" cy="96" rx="7" ry="9" fill="#ffb26b"/><ellipse cx="82" cy="102" rx="5.5" ry="4" fill="#fff4e6"/></g></g>  <g class="head">   <g class="earL"><path d="M28 40 L30 10 L52 28Z" fill="#ffb26b"/><path d="M33 34 L34 17 L46 28Z" fill="#ff8fa3"/></g>   <g class="earR"><path d="M92 40 L90 10 L68 28Z" fill="#ffb26b"/><path d="M87 34 L86 17 L74 28Z" fill="#ff8fa3"/></g>   <ellipse cx="60" cy="50" rx="36" ry="30" fill="#ffb26b"/>   <path d="M50 22 Q54 30 52 36 M60 20 Q60 29 60 34 M70 22 Q66 30 68 36" stroke="#e8893d" stroke-width="3" fill="none" stroke-linecap="round"/>   <ellipse cx="60" cy="62" rx="20" ry="13" fill="#fff4e6"/>   <g class="cheek"><ellipse cx="36" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/><ellipse cx="84" cy="60" rx="7" ry="4.5" fill="#ff8fa3" opacity=".55"/></g>   <g class="ex e-open"><g class="blink"><ellipse cx="46" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><ellipse cx="74" cy="48" rx="6" ry="7.5" fill="#2b1d14"/><circle cx="48" cy="45" r="2.4" fill="#fff"/><circle cx="76" cy="45" r="2.4" fill="#fff"/></g></g>   <g class="ex e-happy"><path d="M39 50 Q46 40 53 50 M67 50 Q74 40 81 50" stroke="#2b1d14" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>   <g class="ex e-closed"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>   <g class="ex e-wide"><circle cx="46" cy="47" r="8.5" fill="#fff"/><circle cx="74" cy="47" r="8.5" fill="#fff"/><circle cx="46" cy="48" r="5" fill="#2b1d14"/><circle cx="74" cy="48" r="5" fill="#2b1d14"/><circle cx="47.5" cy="46" r="1.8" fill="#fff"/><circle cx="75.5" cy="46" r="1.8" fill="#fff"/></g>   <g class="ex e-star"><path d="M46 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z M74 39 l2.6 5.6 6 .6 -4.6 4 1.4 6 -5.4 -3.2 -5.4 3.2 1.4 -6 -4.6 -4 6 -.6z" fill="#ffd93d" stroke="#e8a400" stroke-width="1"/></g>   <g class="ex e-sad"><ellipse cx="46" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><ellipse cx="74" cy="50" rx="5.5" ry="6.5" fill="#2b1d14"/><circle cx="47.5" cy="47.5" r="2" fill="#fff"/><circle cx="75.5" cy="47.5" r="2" fill="#fff"/><path d="M38 38 L52 42 M82 38 L68 42" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/></g>   <g class="ex e-cry"><path d="M39 48 Q46 43 53 48 M67 48 Q74 43 81 48" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="tear" d="M42 52 q-4 8 0 10 q4 -2 0 -10z M78 52 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g>   <path d="M56 56 L64 56 L60 60Z" fill="#ff6f8a"/>   <g class="mx m-smile"><path d="M52 62 Q56 67 60 62 Q64 67 68 62" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-big"><path d="M50 62 Q60 62 70 62 Q68 76 60 76 Q52 76 50 62Z" fill="#7a2a2a"/><path d="M54 70 Q60 66 66 70 Q63 75 60 75 Q57 75 54 70Z" fill="#ff6f8a"/></g>   <g class="mx m-o"><ellipse cx="60" cy="67" rx="4.5" ry="5.5" fill="#7a2a2a"/></g>   <g class="mx m-sad"><path d="M52 69 Q60 62 68 69" stroke="#2b1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>   <g class="mx m-puff"><ellipse cx="60" cy="65" rx="7" ry="3.5" fill="#2b1d14"/><circle cx="40" cy="62" r="7" fill="#ffc48c"/><circle cx="80" cy="62" r="7" fill="#ffc48c"/></g>   <g class="mx m-wavy"><path d="M51 66 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#2b1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>   <path d="M26 56 L12 52 M26 61 L12 63 M94 56 L108 52 M94 61 L108 63" stroke="#e8893d" stroke-width="1.6" stroke-linecap="round"/>  </g> </g> <g class="fx fx-hearts"><path d="M14 30 c-4 -6 -12 -1 -6 5 l6 5 6 -5 c6 -6 -2 -11 -6 -5z" fill="#ff5a7a"/><path d="M104 20 c-3 -5 -10 -1 -5 4 l5 4 5 -4 c5 -5 -2 -9 -5 -4z" fill="#ff5a7a"/></g> <g class="fx fx-notes"><text x="6" y="28" font-size="20" fill="#ffd93d">♪</text><text x="98" y="22" font-size="18" fill="#7cc7ff">♫</text></g> <g class="fx fx-spark"><path d="M12 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd93d"/><path d="M104 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/><path d="M108 50 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#ffd93d"/></g> <g class="fx fx-zzz"><text x="88" y="24" font-size="14" font-weight="800" fill="#cfe">z</text><text x="98" y="14" font-size="18" font-weight="800" fill="#cfe">Z</text></g> <g class="fx fx-sweat"><path d="M96 30 q-4 8 0 10 q4 -2 0 -10z" fill="#7cc7ff"/></g> <g class="fx fx-q"><text x="94" y="26" font-size="22" font-weight="900" fill="#ffd93d">?</text></g></svg><div class="pbub" id="pbub"></div></div><div class="toast" id="toast"></div><div class="hud" id="hud" hidden></div><div class="judge" id="judge"></div><div class="msg" id="msg">Nyomd meg az Indítást!</div></div>
         <div class="kb" id="kb"></div>
       </div>
       <div class="prog"><i id="bar"></i></div>
     </div>
-    <p class="hint">A dallam a saját tempójában fut, nem áll meg. Ha akkor nyomod meg a billentyűt, amikor a hang a piros vonalhoz ér, pontot kapsz: minél pontosabban, annál többet (Tökéletes 100, Nagyon jó 70, Jó 40), egymás utáni jó találatokért kombó jár. Ha a valódi szintin játszol, a leütéssel egy időben koppints a hulló sávra vagy nyomd meg a szóközt: ilyenkor csak az időzítést pontozza. A <b>Várj rám</b> mód (Beállítások) megállítja a hangot a vonalnál, amíg le nem nyomod; mikrofonnal ez magától bekapcsol. A képernyő billentyűit is lehet nyomkodni. Telefonon fordítsd fekvőbe, és nyomd meg a <b>Teljes képernyő</b> gombot. Az <b>Igazítás a valódi szintihez</b> megmutatja, hova tedd a telefont, és hány billentyűt fedjen. A képernyő játék és teljes képernyő alatt ébren marad.</p>
+    <p class="hint">A dallam a saját tempójában fut, nem áll meg. Ha akkor nyomod meg a billentyűt, amikor a hang a piros vonalhoz ér, pontot kapsz: minél pontosabban, annál többet (Tökéletes 100, Nagyon jó 70, Jó 40), egymás utáni jó találatokért kombó jár. A hosszabb hangokat <b>ki is kell tartani</b>: amíg nyomod, egy kör telik meg a billentyű fölött; ha végig kitartod, „Kitartva!” bónusz jár (mikrofonnal is, amíg a hang szól). Gyerek módban Cirmi cica együtt örül, izgul vagy szomorkodik veletek. Ha a valódi szintin játszol, a leütéssel egy időben koppints a hulló sávra vagy nyomd meg a szóközt: ilyenkor csak az időzítést pontozza. A <b>Várj rám</b> mód (Beállítások) megállítja a hangot a vonalnál, amíg le nem nyomod; mikrofonnal ez magától bekapcsol. A képernyő billentyűit is lehet nyomkodni. Telefonon fordítsd fekvőbe, és nyomd meg a <b>Teljes képernyő</b> gombot. Az <b>Igazítás a valódi szintihez</b> megmutatja, hova tedd a telefont, és hány billentyűt fedjen. A képernyő játék és teljes képernyő alatt ébren marad.</p>
     <p class="hint"><button class="btn" id="dlPage">Az egész oldal letöltése (HTML, internet nélkül is fut)</button> <span id="dlMsg" style="font-size:14px"></span></p>
     <details class="own">
       <summary>Mikrofonos használat (a hangszer hangja alapján)</summary>
@@ -919,30 +964,79 @@ let waitIdx=-1,waitT0=0,lastRes="";
 let opt=null,mel=null,now=-3,playing=false,pend=0,played=0,keysOn="",karSig="",last=0,seg=null,demo=false,kid=false,kidLine=0,saidIdx=-1;
 const waitOn=()=>$("wait").checked&&!demo;
 /* pontozás: ha a dallam nem vár, a pontos időzítésért jár pont */
-const SC={pts:0,combo:0,max:0,judged:0,sum:0,perf:0,hits:0,inputs:0,miss:0};
+const SC={pts:0,combo:0,max:0,judged:0,sum:0,perf:0,hits:0,inputs:0,miss:0,holdOk:0,holdN:0};
 const JUDGE=[[.07,"Tökéletes!",100,"#ffd93d"],[.14,"Nagyon jó!",70,"#5ad65a"],[.25,"Jó",40,"#3aa8ff"]],WIN=.45;
 const spb=()=>60/opt.bpm/tempo();
-function scReset(){Object.assign(SC,{pts:0,combo:0,max:0,judged:0,sum:0,perf:0,hits:0,inputs:0,miss:0});if(mel)mel.notes.forEach(n=>{n.hit=0;n.ms=0});hud()}
+function scReset(){Object.assign(SC,{pts:0,combo:0,max:0,judged:0,sum:0,perf:0,hits:0,inputs:0,miss:0,holdOk:0,holdN:0});endHold(true);if(mel)mel.notes.forEach(n=>{n.hit=0;n.ms=0});hud()}
 function scoreInput(m,fromMic){const N=mel.notes,sec=spb(),a=seg?seg.a:0,b=seg?seg.b:N.length-1;SC.inputs++;let best=-1,bd=1e9;
   for(let i=a;i<=b;i++){const n=N[i];if(n.hit||n.ms)continue;const d=Math.abs(n.t-now)*sec;if(d>WIN){if(n.t>now)break;continue}
     if(!(m===null||m===n.m||(fromMic&&$("octfree").checked&&m%12===n.m%12)))continue;if(d<bd){bd=d;best=i}}
   lastRes=best<0?"bad":"ok";
-  if(best<0){SC.combo=0;judge(m===null?"Most nincs hang":"Nem ez a hang","#ff8a8a");if(m!==null){const k=keyEl[m];if(k){k.classList.add("bad");setTimeout(()=>k.classList.remove("bad"),300)}}hud();return}
+  if(best<0){SC.combo=0;if(m!==null)petEv("wrong");judge(m===null?"Most nincs hang":"Nem ez a hang","#ff8a8a");if(m!==null){const k=keyEl[m];if(k){k.classList.add("bad");setTimeout(()=>k.classList.remove("bad"),300)}}hud();return}
   const n=N[best];n.hit=1;const j=JUDGE.find(x=>bd<=x[0]);let base=15,txt=n.t>now?"Korai":"Késő",col="#ff8a3d";if(j){txt=j[1];base=j[2];col=j[3]}
   if(base>=40){SC.combo++;SC.max=Math.max(SC.max,SC.combo)}else SC.combo=0;
   if(base===100)SC.perf++;SC.hits++;SC.judged++;SC.sum+=base;const gain=Math.round(base*(1+Math.min(SC.combo,10)*.1));SC.pts+=gain;
-  burst(n.m,base>=70?12:5);judge(txt+" +"+gain,col);hud()}
+  burst(n.m,base>=70?12:5);if(base>=70){ring(n.m,col);flashKey(n.m,"good")}judge(txt+" +"+gain,col);hud();petEv("hit",base);startHold(best,inSrc)}
 function missCheck(){const N=mel.notes,sec=spb(),a=seg?seg.a:0,b=seg?seg.b:N.length-1;
-  for(let i=a;i<=b;i++){const n=N[i];if(n.t>now)break;if(n.hit||n.ms)continue;if((now-n.t)*sec>WIN){n.ms=1;SC.judged++;SC.miss++;if(SC.inputs>0){SC.combo=0;hud()}}}}
+  for(let i=a;i<=b;i++){const n=N[i];if(n.t>now)break;if(n.hit||n.ms)continue;if((now-n.t)*sec>WIN){n.ms=1;SC.judged++;SC.miss++;petEv("miss");if(SC.inputs>0){SC.combo=0;hud()}}}}
 const acc=()=>SC.judged?Math.round(SC.sum/SC.judged):0;
 function hud(){const e=$("hud");if(!e)return;if(!SC.inputs){e.hidden=true;return}e.hidden=false;e.innerHTML=`<b>${SC.pts}</b> pont · ${acc()}%${SC.combo>1?` · <span class="cb">${SC.combo}× kombó</span>`:""}`}
 let jt=0;function judge(t,c){const e=$("judge");e.textContent=t;e.style.color=c;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");clearTimeout(jt);jt=setTimeout(()=>e.classList.remove("pop"),750)}
-const scoreLine=()=>`${SC.pts} pont · pontosság ${acc()}% · ${SC.perf} tökéletes · leghosszabb kombó ${SC.max}`;
+const scoreLine=()=>`${SC.pts} pont · pontosság ${acc()}% · ${SC.perf} tökéletes · leghosszabb kombó ${SC.max}${SC.holdN?` · kitartás ${SC.holdOk}/${SC.holdN}`:""}`;
 const tempo=()=>+$("tempo").value/100;
+/* kitartás: a hang hosszát is pontozzuk */
+let HOLD=null,inSrc="tap";const RINGS=[];
+const ring=(m,c)=>RINGS.push({m,c,t:0});
+function flashKey(m,c){const k=keyEl[m];if(!k)return;k.classList.add(c);setTimeout(()=>k.classList.remove(c),320)}
+function startHold(i,src){if(HOLD)endHold();const n=mel.notes[i];if(!n||demo)return;const need=n.d*spb();if(need<.35)return;
+  HOLD={i,m:n.m,t0:performance.now(),need,src,q:0};const k=keyEl[n.m];if(k)k.classList.add("hold");petEv("hold")}
+function endHold(silent){const h=HOLD;if(!h)return;HOLD=null;const k=keyEl[h.m];if(k)k.classList.remove("hold");if(silent)return;
+  const pr=(performance.now()-h.t0)/1000/h.need;SC.holdN++;
+  if(pr>=.8){SC.holdOk++;const g=Math.round(50*(1+Math.min(SC.combo,10)*.1));SC.pts+=g;judge("Kitartva! +"+g,"#ffd93d");burst(h.m,24);ring(h.m,"#ffd93d");flashKey(h.m,"good");petEv("holdok")}
+  else if(pr>=.45){SC.pts+=20;judge("Majdnem végig +20","#7cc7ff");burst(h.m,6);petEv("short")}
+  else{judge("Túl rövid – tartsd tovább!","#ff8a3d");petEv("short")}
+  hud()}
+function holdTick(){if(HOLD&&(performance.now()-HOLD.t0)/1000>=HOLD.need)endHold();
+  if(!kid)return;const t=performance.now();
+  if(playing&&waitOn()&&!demo&&waitIdx===pend&&t-waitT0>2500&&petLookAt!==pend){petLookAt=pend;petEv("look")}
+  if(!playing&&t-petLast>20000&&$("pet").dataset.a!=="sleep"){petBase="sleep";petSet("sleep",undefined,0)}}
+document.addEventListener("pointerup",()=>{if(HOLD&&HOLD.src==="tap")endHold()});
+document.addEventListener("pointercancel",()=>{if(HOLD&&HOLD.src==="tap")endHold()});
+document.addEventListener("keyup",e=>{if(e.key===" "&&HOLD&&HOLD.src==="key")endHold()});
+/* gyerek mód: Cirmi cica reagál a játékra */
+const PST={idle:{e:"open",m:"smile",a:"idle"},look:{e:"wide",m:"o",a:"look",f:"q"},ok:{e:"open",m:"smile",a:"bounce"},happy:{e:"happy",m:"big",a:"bounce"},
+  joy:{e:"happy",m:"big",a:"jump",f:"hearts"},dance:{e:"happy",m:"big",a:"dance",f:"notes"},star:{e:"star",m:"big",a:"spin",f:"spark"},
+  hold:{e:"wide",m:"puff",a:"hold"},holdok:{e:"happy",m:"big",a:"jump",f:"spark"},short:{e:"wide",m:"o",a:"shake",f:"sweat"},
+  oops:{e:"wide",m:"wavy",a:"shake",f:"sweat"},sad:{e:"sad",m:"sad",a:"droop"},cry:{e:"cry",m:"sad",a:"sob"},
+  sleep:{e:"closed",m:"smile",a:"sleep",f:"zzz"},listen:{e:"closed",m:"smile",a:"sway",f:"notes"},cheer:{e:"star",m:"big",a:"jump",f:"hearts spark"}};
+const PTX={ok:["Jó!","Igen!","Ez az!"],happy:["Ügyes!","Szép volt!","Jól nyomtad!"],joy:["Hűha, pontos!","Tökéletes!","Juhú!"],dance:["Táncolok!","Szuper sorozat!","Még, még!"],
+  star:["Csillagos!","Zseniális!"],hold:["Tartsd, tartsd!","Még ne engedd el!","Számolj: egy-kettő…"],holdok:["Jól kitartottad!","Pont elég hosszú!","Hű, de szép hosszú!"],
+  short:["Kicsit tovább tartsd!","Még tartsd!"],oops:["Hoppá!","Nem ez a hang…","Ó-ó!","Keresd a világítót!"],sad:["Elszaladt…","Lemaradtunk…"],
+  cry:["Szomorú vagyok… de próbáljuk újra!","Semmi baj, együtt megy!"],sleep:["Zzz… játszunk?","Elálmosodtam…"],listen:["Hallgasd!","Figyelj jól!"],
+  look:["Várok rád!","Melyiket nyomod?","Nyomd meg a világítót!"],cheer:["Hurrá!","Megcsináltad!","Csillagot kaptál!"]};
+let petBase="idle",petT=0,petStreak=0,petMiss=0,petLast=performance.now(),petBubT=0,petLookAt=-1;
+function petSet(k,talk,dur){const P=PST[k],e=$("pet");if(!e||!P)return;e.dataset.e=P.e;e.dataset.m=P.m;e.dataset.f=P.f||"";e.dataset.a="";void e.offsetWidth;e.dataset.a=P.a;
+  if(talk!==false&&PTX[k]){const b=$("pbub");b.textContent=typeof talk==="string"?talk:PTX[k][Math.floor(Math.random()*PTX[k].length)];b.classList.add("show");clearTimeout(petBubT);petBubT=setTimeout(()=>b.classList.remove("show"),1500)}
+  clearTimeout(petT);if(dur!==0)petT=setTimeout(()=>petSet(petBase,false,0),dur||1400)}
+function petEv(ev,arg){if(!kid)return;petLast=performance.now();if(petBase==="sleep")petBase="idle";
+  switch(ev){
+    case"hit":petMiss=0;petStreak++;petBase=petStreak>=6?"dance":"idle";
+      if(petStreak%10===0)petSet("star",petStreak+" jó egymás után!",1800);else if(petStreak===6)petSet("dance",undefined,1600);
+      else if(arg>=100)petSet("joy");else if(arg>=40)petSet("happy",Math.random()<.6);else petSet("ok",Math.random()<.4);break;
+    case"wrong":petStreak=0;petBase="idle";petSet("oops");break;
+    case"miss":petStreak=0;petMiss++;petBase=petMiss>=3?"sad":"idle";petSet(petMiss>=4?"cry":"sad",undefined,petMiss>=4?2600:1600);break;
+    case"hold":petSet("hold",Math.random()<.7,0);break;
+    case"holdok":petSet("holdok");break;
+    case"short":petSet("short");break;
+    case"look":petSet("look",undefined,0);break;
+    case"listen":petBase="listen";petSet("listen",undefined,0);break;
+    case"start":petBase="idle";petSet("ok","Kezdjük!",1200);break;
+    case"cheer":petStreak=0;petMiss=0;petBase="idle";petSet("cheer",undefined,2600);break;
+    case"retry":petBase="idle";petSet("cry","Gyakoroljunk még, menni fog!",2400);break}}
 function setOpt(id){seg=null;demo=false;kidLine=0;const o=allOpts().find(x=>x.id===id)||OPTS[0];
   try{const b=build(o.s,o.v,!!o.own);opt=o;mel=b}catch(e){opt=OPTS[0];mel=build(OPTS[0].s,OPTS[0].v)}
   $("opt").value=opt.id;store("kd-opt",opt.id);calStart=null;layoutKeys();reset();if(kid)prepLine(0);updPick()}
-function reset(){playing=false;now=-3;pend=0;played=0;waitIdx=-1;karSig="";scReset();$("play").textContent="▶ Indítás";msg("Nyomd meg az Indítást!")}
+function reset(){endHold(true);playing=false;now=-3;pend=0;played=0;waitIdx=-1;karSig="";scReset();$("play").textContent="▶ Indítás";msg("Nyomd meg az Indítást!")}
 function msg(t){const e=$("msg");if(t){e.textContent=t;e.hidden=false}else e.hidden=true}
 function start(){audio();awake(true);if(now>mel.len)reset();playing=true;msg("");$("play").textContent="❚❚ Szünet"}
 function pause(){playing=false;$("play").textContent="▶ Folytatás";if(!wantAwake())awake(false)}
@@ -954,16 +1048,18 @@ function advance(dt){const N=mel.notes;let nn=now+dt*opt.bpm/60*tempo();
   if(now>mel.len+1){playing=false;$("play").textContent="▶ Még egyszer";
     if(SC.inputs>0){let B={};try{B=JSON.parse(load("kd-best")||"{}")}catch(e){}const rec=SC.pts>(B[opt.id]||0);if(rec){B[opt.id]=SC.pts;store("kd-best",JSON.stringify(B))}
       msg((rec?"Új rekord! ★ ":"Vége! ")+scoreLine());party(rec?50:20)}
-    else{msg("Ügyes voltál! ★");if(kid)party()}}}
-function waitScore(early){const d=early>0?early:waitIdx===pend?(performance.now()-waitT0)/1000:0;SC.inputs++;
+    else{msg("Ügyes voltál! ★");if(kid)party()}petEv("cheer")}}
+function waitScore(early,m,doScore){const d=early>0?early:waitIdx===pend?(performance.now()-waitT0)/1000:0;
   const j=JUDGE.find(x=>d<=x[0]);let base=15,txt=early>0?"Korai":"Megvan",col="#ff8a3d";if(j){txt=j[1];base=j[2];col=j[3]}
+  if(base>=70){ring(m,col);flashKey(m,"good")}
+  if(!doScore)return base;SC.inputs++;
   if(base>=40){SC.combo++;SC.max=Math.max(SC.max,SC.combo)}else SC.combo=0;
-  if(base===100)SC.perf++;SC.hits++;SC.judged++;SC.sum+=base;const gain=Math.round(base*(1+Math.min(SC.combo,10)*.1));SC.pts+=gain;judge(txt+" +"+gain,col);hud()}
+  if(base===100)SC.perf++;SC.hits++;SC.judged++;SC.sum+=base;const gain=Math.round(base*(1+Math.min(SC.combo,10)*.1));SC.pts+=gain;judge(txt+" +"+gain,col);hud();return base}
 function hit(m,fromMic){const N=mel.notes;if(playing&&!demo&&!waitOn()){scoreInput(m,fromMic);return}if(!waitOn()||!playing||pend>=N.length)return;const n=N[pend];
   const early=(n.t-now)*spb();if(early>(fromMic?.3:.001))return;
   if(fromMic&&m!==n.m&&$("octfree").checked&&m%12===n.m%12)m=n.m;
-  if(fromMic&&m!==n.m){lastRes="bad";if(!kid){SC.inputs++;SC.combo=0;judge("Ez "+nm(m)+" – "+nm(n.m)+" kell","#ff8a8a");hud()}else toast("Ezt hallom: "+nm(m)+" – most "+nm(n.m)+" kell");return}
-  if(m===null||m===n.m){lastRes="ok";if(!kid&&!demo)waitScore(early);if(m===null)tone(n.m,n.d*60/opt.bpm/tempo());burst(n.m,10);pend++;played=pend}
+  if(fromMic&&m!==n.m){lastRes="bad";petEv("wrong");if(!kid){SC.inputs++;SC.combo=0;judge("Ez "+nm(m)+" – "+nm(n.m)+" kell","#ff8a8a");hud()}else toast("Ezt hallom: "+nm(m)+" – most "+nm(n.m)+" kell");return}
+  if(m===null||m===n.m){lastRes="ok";const base=waitScore(early,n.m,!kid&&!demo);petEv("hit",base);startHold(pend,inSrc);if(m===null)tone(n.m,n.d*60/opt.bpm/tempo());burst(n.m,10);pend++;played=pend}
   else if(kid){const k=keyEl[m];if(k){k.classList.add("bad");setTimeout(()=>k.classList.remove("bad"),350)}toast("Hoppá! A világító billentyűt keresd.")}}
 
 /* ---------- Mikrofon: hangfelismerés (YIN) ---------- */
@@ -993,6 +1089,7 @@ function micFrame(){if(!micOn||!an)return;if((micTick=(micTick+1)%2))return;
   an.getFloatTimeDomainData(mbuf);let r=0;for(let i=0;i<mbuf.length;i++)r+=mbuf[i]*mbuf[i];r=Math.sqrt(r/mbuf.length);
   $("lvl").style.width=Math.min(100,r*400)+"%";
   const thr=.002*Math.pow(1.6,10-+$("sens").value);
+  if(HOLD&&HOLD.src==="mic"){if(r<thr*.6){if(++HOLD.q>=3)endHold()}else HOLD.q=0}
   if(!armed){peak=Math.max(peak,r);minSince=Math.min(minSince,r);if(minSince<peak*.55&&r>minSince*1.8){armed=true;peak=r;minSince=r}}
   if(r<thr){cand=-1;candN=0;if(r<thr*.7)armed=true;return}
   const f=yin(mbuf,ac.sampleRate);if(f<0)return;
@@ -1005,7 +1102,7 @@ function micFrame(){if(!micOn||!an)return;if((micTick=(micTick+1)%2))return;
   let speaking=false;try{speaking=speechSynthesis.speaking}catch(e){}
   if(armed&&performance.now()>lastToneAt+250&&!speaking){armed=false;lastM=m;peak=r;minSince=r;onMicNote(m)}}
 let micT=0;
-function onMicNote(m){lastRes="";if(playing)hit(m,true);micShow(m,lastRes)}
+function onMicNote(m){lastRes="";if(HOLD&&HOLD.src==="mic")endHold();inSrc="mic";if(playing)hit(m,true);micShow(m,lastRes)}
 function micShow(m,res){const k=keyEl[m]||keyEl[Object.keys(keyEl).find(x=>x%12===m%12)],e=$("micnote");
   kb.querySelectorAll(".k.mic").forEach(x=>x.classList.remove("mic","ok","bad"));
   if(k){k.classList.add("mic","down");if(res)k.classList.add(res)}
@@ -1022,14 +1119,14 @@ let STARS={};try{STARS=JSON.parse(load("kd-stars")||"{}")}catch(e){STARS={}}
 const lineCount=()=>mel.lines.length;
 function lineRange(li){const N=mel.notes;let a=-1,b=-1;N.forEach((n,i)=>{if(n.li===li){if(a<0)a=i;b=i}});return a<0?null:{a,b,li}}
 function prepLine(li){li=Math.max(0,Math.min(lineCount()-1,li));const r=lineRange(li);if(!r)return;kidLine=li;seg=r;demo=false;playing=false;pend=played=r.a;now=mel.notes[r.a].t-2;karSig="";saidIdx=-1;msg("");renderStars();$("kTry").classList.remove("pulse")}
-function playLine(isDemo){if(!seg)prepLine(kidLine);audio();awake(true);const r=seg;demo=isDemo;scReset();pend=played=r.a;now=mel.notes[r.a].t-(isDemo?1.5:2);saidIdx=-1;karSig="";msg("");playing=true;$("kTry").classList.remove("pulse")}
+function playLine(isDemo){if(!seg)prepLine(kidLine);audio();awake(true);petEv(isDemo?"listen":"start");const r=seg;demo=isDemo;scReset();pend=played=r.a;now=mel.notes[r.a].t-(isDemo?1.5:2);saidIdx=-1;karSig="";msg("");playing=true;$("kTry").classList.remove("pulse")}
 function segEnd(){playing=false;const li=seg.li;
-  if(demo){demo=false;pend=played=seg.a;now=mel.notes[seg.a].t-2;msg("Most te jössz! Nyomd meg: Én jövök!");$("kTry").classList.add("pulse");return}
+  if(demo){demo=false;pend=played=seg.a;now=mel.notes[seg.a].t-2;petBase="idle";petSet("happy","Most te jössz!",1800);msg("Most te jössz! Nyomd meg: Én jövök!");$("kTry").classList.add("pulse");return}
   if(!waitOn()){const cnt=seg.b-seg.a+1,need=Math.ceil(cnt*.6);
-    if(SC.hits<need||acc()<40){pend=played=seg.a;now=mel.notes[seg.a].t-2;msg(`Majdnem! ${SC.hits}/${cnt} hangot találtál el időben. Próbáld újra: Én jövök!`);$("kTry").classList.add("pulse");return}}
+    if(SC.hits<need||acc()<40){pend=played=seg.a;now=mel.notes[seg.a].t-2;petEv("retry");msg(`Majdnem! ${SC.hits}/${cnt} hangot találtál el időben. Próbáld újra: Én jövök!`);$("kTry").classList.add("pulse");return}}
   const st=STARS[opt.id]||(STARS[opt.id]=[]);st[li]=1;store("kd-stars",JSON.stringify(STARS));renderStars();
   const all=Array.from({length:lineCount()},(_,i)=>st[i]).every(Boolean);
-  const p=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+  const p=PRAISE[Math.floor(Math.random()*PRAISE.length)];petEv("cheer");
   if(all){msg(p+" Megtanultad az egész dalt! ★★★");party();say("Szuper! Megtanultad az egész dalt!")}
   else{msg(p+" ★ "+(SC.inputs?SC.pts+" pont, "+acc()+"% · ":"")+"Jöhet a következő sor!");say(p);party(8);setTimeout(()=>{if(!playing&&kid&&seg&&seg.li===li&&li<lineCount()-1){prepLine(li+1);msg(p+" ★ Új sor: először hallgasd meg!")}},1400)}}
 function renderStars(){if(!mel)return;const st=STARS[opt.id]||[];$("kstars").innerHTML=Array.from({length:lineCount()},(_,i)=>`<button data-l="${i}" class="${st[i]?"got":""}${seg&&seg.li===i?" cur":""}" aria-label="${i+1}. sor">${st[i]?"★":"☆"}</button>`).join("")}
@@ -1038,7 +1135,7 @@ function say(t){if(!kid||!$("kSay").checked)return;try{const u=new SpeechSynthes
 const BURSTS=[];
 function burst(m,n){const g=geo(m);if(!g)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=.25+Math.random()*.5;BURSTS.push({x:g.x+g.w/2,y:1,vx:Math.cos(a)*v*.25,vy:-Math.abs(Math.sin(a))*v-.3,t:0,c:COL[m%12]})}}
 function party(n){for(let i=0;i<(n||40);i++){const a=Math.random()*Math.PI*2,v=.3+Math.random()*.7;BURSTS.push({x:Math.random(),y:.6+Math.random()*.4,vx:Math.cos(a)*v*.2,vy:-Math.abs(Math.sin(a))*v-.2,t:0,c:COL[Math.floor(Math.random()*12)]})}}
-function setKid(on){kid=on;store("kd-kid",on?"1":"0");$("pband").classList.toggle("kid",on);$("kidBtn").setAttribute("aria-pressed",on);$("kidBtn").textContent=on?"✓ Gyerek mód":"Gyerek mód";
+function setKid(on){kid=on;store("kd-kid",on?"1":"0");$("pband").classList.toggle("kid",on);$("kidBtn").setAttribute("aria-pressed",on);$("kidBtn").textContent=on?"✓ Gyerek mód":"Gyerek mód";if(on){petLast=performance.now();petBase="idle";setTimeout(()=>petSet("joy","Szia! Én Cirmi cica vagyok!",2400),300)}
   if(on){$("wait").checked=micOn;$("only").checked=true;$("names").checked=true;kb.classList.remove("hidenames");if(+$("tempo").value>60){$("tempo").value=55;$("tv").textContent="55%"}layoutKeys();prepLine(kidLine)}
   else{seg=null;demo=false;reset()}}
 
@@ -1065,6 +1162,13 @@ function draw(dt){
   x.globalAlpha=1;const gr=x.createLinearGradient(0,H-18,0,H);gr.addColorStop(0,"rgba(216,65,79,0)");gr.addColorStop(1,"rgba(216,65,79,.45)");x.fillStyle=gr;x.fillRect(0,H-18,W,18);
   /* billentyűk */
   x.globalAlpha=1;for(let i=BURSTS.length-1;i>=0;i--){const b=BURSTS[i];b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=.5*dt;if(b.t>1.1){BURSTS.splice(i,1);continue}x.globalAlpha=Math.max(0,1-b.t/1.1);x.fillStyle=b.c;const bx=b.x*W,by=b.y*H;x.beginPath();for(let k=0;k<10;k++){const r=k%2?3:8,a=k*Math.PI/5-Math.PI/2;x.lineTo(bx+Math.cos(a)*r,by+Math.sin(a)*r)}x.closePath();x.fill()}x.globalAlpha=1;
+  for(let i=RINGS.length-1;i>=0;i--){const r=RINGS[i];r.t+=dt;if(r.t>.6){RINGS.splice(i,1);continue}const g=geo(r.m);if(!g)continue;const k=r.t/.6;x.globalAlpha=1-k;x.strokeStyle=r.c;x.lineWidth=5*(1-k)+1;x.beginPath();x.arc((g.x+g.w/2)*W,H-2,10+k*Math.min(160,W*.22),Math.PI,2*Math.PI);x.stroke()}x.globalAlpha=1;
+  if(HOLD){const g=geo(HOLD.m);if(g&&g.x>=0&&g.x+g.w<=1.001){const pr=Math.min(1,(performance.now()-HOLD.t0)/1000/HOLD.need),cx=(g.x+g.w/2)*W,bw=g.w*W;
+    const gb=x.createLinearGradient(0,H,0,H*.3);gb.addColorStop(0,COL[HOLD.m%12]);gb.addColorStop(1,"rgba(255,255,255,0)");x.globalAlpha=.3+.15*Math.sin(performance.now()/90);x.fillStyle=gb;x.fillRect(cx-bw/2+2,H*.3,bw-4,H*.7);x.globalAlpha=1;
+    const rr=Math.max(13,Math.min(24,bw*.36)),cy=H-rr-12;x.fillStyle="rgba(0,0,0,.6)";x.beginPath();x.arc(cx,cy,rr+4,0,7);x.fill();x.lineCap="round";x.lineWidth=5;x.strokeStyle="rgba(255,255,255,.22)";x.beginPath();x.arc(cx,cy,rr,0,7);x.stroke();
+    x.strokeStyle=pr>=.8?"#5ad65a":"#ffd93d";x.beginPath();x.arc(cx,cy,rr,-Math.PI/2,-Math.PI/2+pr*Math.PI*2);x.stroke();x.lineCap="butt";
+    x.fillStyle="#fff";x.font=`800 ${Math.round(rr*.62)}px system-ui,sans-serif`;x.textBaseline="middle";x.fillText(Math.round(pr*100)+"%",cx,cy+1);x.textBaseline="bottom";
+    if(!reduce&&Math.random()<.4)BURSTS.push({x:g.x+g.w*(.2+.6*Math.random()),y:1,vx:(Math.random()-.5)*.05,vy:-.35-Math.random()*.35,t:.45,c:COL[HOLD.m%12]})}}
   const on=new Set(),nx=new Set(),wait=waitOn();let ci=-1;
   if(wait){const p=N[pend];if(p&&now>=p.t-.001){on.add(p.m);ci=pend}else{ci=pend-1;if(p&&p.t-now<1.5)nx.add(p.m)}}
   else{N.forEach((n,i)=>{if(now>=n.t){ci=i;if(now<n.t+n.d-.05)on.add(n.m)}});const p=N.find(n=>n.t>now);if(p&&p.t-now<1.5&&!on.has(p.m))nx.add(p.m)}
@@ -1077,10 +1181,10 @@ function karaoke(ci){const N=mel.notes;const cur=N[Math.max(0,ci)];const li=ci==
   const sig=li+":"+ti;if(sig===karSig)return;karSig=sig;
   const row=(l,k)=>(mel.lines[l]||[]).map((tk,i)=>`<span class="${k?"":i<ti?"d":i===ti?"n":"u"}">${esc(tk.x)}</span>${tk.j?"":" "}`).join("");
   $("kar").innerHTML=`<div class="l">${row(li,false)||"&nbsp;"}</div><div class="l l2">${row(li+1,true)||"&nbsp;"}</div>`}
-function frame(ts){const dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;micFrame();tunerFrame();gFrame();if(playing&&mel)advance(dt);if(mel)draw(dt);requestAnimationFrame(frame)}
+function frame(ts){const dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;micFrame();holdTick();tunerFrame();gFrame();if(playing&&mel)advance(dt);if(mel)draw(dt);requestAnimationFrame(frame)}
 
-kb.addEventListener("pointerdown",e=>{const k=e.target.closest(".k");if(!k)return;e.preventDefault();audio();const m=+k.dataset.m;tone(m,.6);k.classList.add("down");setTimeout(()=>k.classList.remove("down"),150);hit(m)});
-lane.addEventListener("pointerdown",()=>{if(!playing){if(kid&&seg){playLine(false);return}start();return}hit(null)});
+kb.addEventListener("pointerdown",e=>{const k=e.target.closest(".k");if(!k)return;e.preventDefault();audio();inSrc="tap";const m=+k.dataset.m;tone(m,.6);k.classList.add("down");setTimeout(()=>k.classList.remove("down"),150);hit(m)});
+lane.addEventListener("pointerdown",()=>{inSrc="tap";if(!playing){if(kid&&seg){playLine(false);return}start();return}hit(null)});
 $("play").onclick=()=>playing?pause():start();
 $("kidBtn").onclick=()=>setKid(!kid);
 $("kListen").onclick=()=>{if(!seg)prepLine(kidLine);playLine(true)};
@@ -1146,7 +1250,7 @@ $("smaller").onclick=()=>size(-2);$("bigger").onclick=()=>size(2);
 $("topiano").onclick=()=>$("pband").scrollIntoView({behavior:"smooth"});
 $("copy").onclick=async()=>{const s=S.find(x=>x.id===cur);try{await navigator.clipboard.writeText(s.t+"\n\n"+s.p.map(x=>x[1]).join("\n\n"));$("copy").textContent="Másolva ✓"}catch(e){$("copy").textContent="Nem sikerült"}setTimeout(()=>$("copy").textContent="Szöveg másolása",1600)};
 document.addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!$("picker").hidden)return;
-  if(e.key===" "){e.preventDefault();if(!playing){if(kid&&seg)playLine(false);else start()}else hit(null)}
+  if(e.key===" "){e.preventDefault();if(e.repeat)return;inSrc="key";if(!playing){if(kid&&seg)playLine(false);else start()}else hit(null)}
   else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 $("flakes").innerHTML=Array.from({length:34},(_,i)=>`<circle class="flake" cx="${(i*97)%1200}" cy="${(i*53)%200-40}" r="${1+(i%3)*.8}" opacity="${.4+(i%4)*.15}" style="animation-duration:${7+(i%7)*2}s;animation-delay:-${(i*1.3)%12}s"/>`).join("");
