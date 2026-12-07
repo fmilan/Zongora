@@ -71,6 +71,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
 .rng{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:0 6px;font-size:16px}
 .rng input{width:110px;accent-color:var(--red)}
+.qr{padding:2px 8px;border:1px solid var(--line);border-radius:12px;min-height:40px;gap:6px}
+.qr .ql{font:600 13px system-ui,sans-serif;color:var(--mute)}
+.pband.full .awake{display:none!important}
+.qr input{width:96px;height:28px}
+.qr b{font:700 14px/1 system-ui,sans-serif;color:var(--star);min-width:3.2em}
+.micnote{position:absolute;bottom:8px;left:50%;transform:translate(-50%,10px) scale(.7);z-index:5;padding:6px 14px 7px;border-radius:16px;font:900 clamp(24px,5vw,38px)/1 system-ui,sans-serif;color:#111;background:#ffd93d;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 22px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;white-space:nowrap}
+.micnote small{display:block;font:700 11px/1.2 system-ui,sans-serif;text-align:center;opacity:.8}
+.micnote.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.micnote.ok{background:#5ad65a}.micnote.bad{background:#ff5a5f;color:#fff}
+.k.mic{outline:4px solid #fff;outline-offset:-4px;box-shadow:0 0 22px 8px var(--mc,#ffd93d);z-index:3}
+.k.mic.ok{--mc:#5ad65a}.k.mic.bad{--mc:#ff5a5f}
 .cal{display:none;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:-2px 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
 .cal.show{display:flex}
 .cal .cg{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -120,7 +131,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* teljes képernyős gyakorló mód (fekvő telefonhoz) */
 .pband.full{position:fixed;inset:0;z-index:50;overflow:auto;padding:6px 6px 10px}
 .pband.full .hint,.pband.full .own{display:none}
-.pband.full .ctrl{gap:4px 6px;margin-bottom:6px}
+.pband.full .ctrl{gap:4px 6px;margin:-6px -6px 6px;padding:6px;position:sticky;top:-6px;z-index:8;background:rgba(6,12,9,.97);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.pband.full .songbtn{flex:0 1 220px;min-height:38px}
+.pband.full .songbtn small{display:none}
+.pband.full #kidBtn{font-size:13px}
+.pband.full.calmode .ctrl{margin-left:0;margin-right:0}
 .pband.full .btn,.pband.full .chk,.pband.full select{min-height:36px;font-size:14px;padding-top:2px;padding-bottom:2px}
 .pband.full .rng{font-size:14px}
 .pband.full .kar{min-height:46px;font-size:20px;padding:2px 8px 4px}
@@ -230,6 +245,8 @@ body.lock{overflow:hidden}
       <span class="seg" id="verse" hidden><button data-v="1" aria-pressed="true">1. versszak</button><button data-v="all" aria-pressed="false">Mind</button></span>
       <span class="nkw"><button class="btn go" id="play">▶ Indítás</button>
       <button class="btn" id="again" aria-label="Elölről">↺</button></span>
+      <label class="rng qr" title="Tempó"><span class="ql">Tempó</span><input id="tempo2" type="range" min="40" max="120" step="5" value="70" aria-label="Tempó"><b id="tv2">70%</b></label>
+      <label class="rng qr" title="Billentyűk szélessége"><span class="ql">↔ Billentyű</span><input id="kw" type="range" min="3" max="22" step="0.1" value="8" dir="rtl" aria-label="Billentyűk szélessége (jobbra = szélesebb)"><b id="kwv">auto</b></label>
       <button class="btn" id="kidBtn" aria-pressed="false">Gyerek mód</button>
       <button class="btn" id="mic" aria-pressed="false">Mikrofon</button>
       <button class="btn" id="full">⛶ <span class="lbl">Teljes képernyő</span></button>
@@ -275,7 +292,7 @@ body.lock{overflow:hidden}
     <div class="housing">
       <div class="kar" id="kar" aria-live="off"></div>
       <div class="board" id="board">
-        <div class="lane" id="lane"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="hud" id="hud" hidden></div><div class="judge" id="judge"></div><div class="msg" id="msg">Nyomd meg az Indítást!</div></div>
+        <div class="lane" id="lane"><canvas id="cv"></canvas><div class="micnote" id="micnote"></div><div class="toast" id="toast"></div><div class="hud" id="hud" hidden></div><div class="judge" id="judge"></div><div class="msg" id="msg">Nyomd meg az Indítást!</div></div>
         <div class="kb" id="kb"></div>
       </div>
       <div class="prog"><i id="bar"></i></div>
@@ -284,7 +301,7 @@ body.lock{overflow:hidden}
     <p class="hint"><button class="btn" id="dlPage">Az egész oldal letöltése (HTML, internet nélkül is fut)</button> <span id="dlMsg" style="font-size:14px"></span></p>
     <details class="own">
       <summary>Mikrofonos használat (a hangszer hangja alapján)</summary>
-      <p>Mikrofonnal az oldal hallja, melyik hangot játszod a valódi szintin, és <b>Várj rám</b> módban magától továbblép, amikor a helyes hang megszólal. Ha késel, megvárja. Egyszerre egy hangot (dallamot) ismer fel. A szinti szóljon hangszóróból, a telefon legyen a közelében, és a szobában legyen csend.</p>
+      <p>Mikrofonnal az oldal hallja, melyik hangot játszod a valódi szintin, és <b>Várj rám</b> módban magától továbblép, amikor a helyes hang megszólal. Ha késel, megvárja. A hallott hang nagy címkén jelenik meg a billentyű fölött (zöld = jó, piros = nem ez), és ugyanúgy pontot ér, mint a képernyő megnyomása: minél gyorsabban játszod a hangot, amikor a vonalhoz ér, annál többet. Mikrofon alatt a telefon nem szólaltatja meg a dallamot, hogy csak a szintit hallja. Egyszerre egy hangot (dallamot) ismer fel. A szinti szóljon hangszóróból, a telefon legyen a közelében, és a szobában legyen csend.</p>
       <p><b>Hol működik a mikrofon?</b> Csak biztonságos (https) címen vagy az Android appban. A Claude-ban és a telefonra letöltött fájlból megnyitva a böngésző le sem kérdezi az engedélyt, ezért nem jön fel ablak.</p>
       <p><b>Ingyenes https cím, 5 perc (GitHub Pages):</b> 1) github.com → regisztráció/belépés → <i>New repository</i>, név: <i>zongora</i>, Public → Create. 2) <i>uploading an existing file</i> → töltsd fel a letöltött fájlt <b>index.html</b> néven → Commit. 3) Settings → Pages → Branch: <i>main</i>, mappa: <i>/(root)</i> → Save. 4) Pár perc múlva megnyitható: <i>https://FELHASZNÁLÓNÉV.github.io/zongora/</i>. Ott a Mikrofon gombra a böngésző felajánlja az engedélyezést. A beállítások és rekordok ott külön tárolódnak.</p>
       <p>Ha egyszer letiltottad: címsor bal oldalán lakat/beállítás ikon → Engedélyek → Mikrofon → Engedélyezés, majd töltsd újra az oldalt.</p>
@@ -872,6 +889,7 @@ function layoutKeys(){
   kb.innerHTML=h;keyEl={};kb.querySelectorAll(".k").forEach(e=>keyEl[e.dataset.m]=e);keysOn="";applyCal()}
 function geo(m){if(m<LO||m>HI)return null;if(isB(m)){if(WI[m-1]===undefined)return null;return{x:(WI[m-1]+1-.3)/NWH,w:.6/NWH}}return{x:WI[m]/NWH,w:1/NWH}}
 function applyCal(){const on=$("calon").checked;$("cal").classList.toggle("show",on);$("pband").classList.toggle("calmode",on);
+  $("kw").value=on?calCount:NWH;$("kwv").textContent=on?calCount.toFixed(1).replace(".",","):"auto";
   if(!on||!mel)return;
   $("cntv").textContent=calCount.toFixed(1).replace(".",",");$("stv").textContent=nm(LO);$("stv2").textContent=nm(LO);
   let lo=Math.min(...mel.notes.map(n=>n.m)),hi=Math.max(...mel.notes.map(n=>n.m));let need=0;for(let m=lo;m<=hi;m++)if(!isB(m))need++;
@@ -897,6 +915,7 @@ function showAwake(){$("awake").hidden=!(wl||(vid&&!vid.paused))}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&wantAwake())awake(true)});
 
 /* ---------- Lejátszás ---------- */
+let waitIdx=-1,waitT0=0,lastRes="";
 let opt=null,mel=null,now=-3,playing=false,pend=0,played=0,keysOn="",karSig="",last=0,seg=null,demo=false,kid=false,kidLine=0,saidIdx=-1;
 const waitOn=()=>$("wait").checked&&!demo;
 /* pontozás: ha a dallam nem vár, a pontos időzítésért jár pont */
@@ -907,6 +926,7 @@ function scReset(){Object.assign(SC,{pts:0,combo:0,max:0,judged:0,sum:0,perf:0,h
 function scoreInput(m,fromMic){const N=mel.notes,sec=spb(),a=seg?seg.a:0,b=seg?seg.b:N.length-1;SC.inputs++;let best=-1,bd=1e9;
   for(let i=a;i<=b;i++){const n=N[i];if(n.hit||n.ms)continue;const d=Math.abs(n.t-now)*sec;if(d>WIN){if(n.t>now)break;continue}
     if(!(m===null||m===n.m||(fromMic&&$("octfree").checked&&m%12===n.m%12)))continue;if(d<bd){bd=d;best=i}}
+  lastRes=best<0?"bad":"ok";
   if(best<0){SC.combo=0;judge(m===null?"Most nincs hang":"Nem ez a hang","#ff8a8a");if(m!==null){const k=keyEl[m];if(k){k.classList.add("bad");setTimeout(()=>k.classList.remove("bad"),300)}}hud();return}
   const n=N[best];n.hit=1;const j=JUDGE.find(x=>bd<=x[0]);let base=15,txt=n.t>now?"Korai":"Késő",col="#ff8a3d";if(j){txt=j[1];base=j[2];col=j[3]}
   if(base>=40){SC.combo++;SC.max=Math.max(SC.max,SC.combo)}else SC.combo=0;
@@ -922,23 +942,28 @@ const tempo=()=>+$("tempo").value/100;
 function setOpt(id){seg=null;demo=false;kidLine=0;const o=allOpts().find(x=>x.id===id)||OPTS[0];
   try{const b=build(o.s,o.v,!!o.own);opt=o;mel=b}catch(e){opt=OPTS[0];mel=build(OPTS[0].s,OPTS[0].v)}
   $("opt").value=opt.id;store("kd-opt",opt.id);calStart=null;layoutKeys();reset();if(kid)prepLine(0);updPick()}
-function reset(){playing=false;now=-3;pend=0;played=0;karSig="";scReset();$("play").textContent="▶ Indítás";msg("Nyomd meg az Indítást!")}
+function reset(){playing=false;now=-3;pend=0;played=0;waitIdx=-1;karSig="";scReset();$("play").textContent="▶ Indítás";msg("Nyomd meg az Indítást!")}
 function msg(t){const e=$("msg");if(t){e.textContent=t;e.hidden=false}else e.hidden=true}
 function start(){audio();awake(true);if(now>mel.len)reset();playing=true;msg("");$("play").textContent="❚❚ Szünet"}
 function pause(){playing=false;$("play").textContent="▶ Folytatás";if(!wantAwake())awake(false)}
 function advance(dt){const N=mel.notes;let nn=now+dt*opt.bpm/60*tempo();
-  if(waitOn()){if(pend<N.length&&nn>=N[pend].t)nn=N[pend].t}
-  else{while(played<N.length&&N[played].t<=nn&&(!seg||played<=seg.b)){tone(N[played].m,N[played].d*60/opt.bpm/tempo(),demo);played++}pend=played}
+  if(waitOn()){if(pend<N.length&&nn>=N[pend].t){nn=N[pend].t;if(waitIdx!==pend){waitIdx=pend;waitT0=performance.now()}}}
+  else{while(played<N.length&&N[played].t<=nn&&(!seg||played<=seg.b)){if(!micOn||demo)tone(N[played].m,N[played].d*60/opt.bpm/tempo(),demo);played++}pend=played}
   now=nn;if(!waitOn()&&!demo)missCheck();
   if(seg){const b=N[seg.b];if(!waitOn()?now>b.t+b.d+.6:pend>seg.b)segEnd();return}
   if(now>mel.len+1){playing=false;$("play").textContent="▶ Még egyszer";
     if(SC.inputs>0){let B={};try{B=JSON.parse(load("kd-best")||"{}")}catch(e){}const rec=SC.pts>(B[opt.id]||0);if(rec){B[opt.id]=SC.pts;store("kd-best",JSON.stringify(B))}
       msg((rec?"Új rekord! ★ ":"Vége! ")+scoreLine());party(rec?50:20)}
     else{msg("Ügyes voltál! ★");if(kid)party()}}}
-function hit(m,fromMic){const N=mel.notes;if(playing&&!demo&&!waitOn()){scoreInput(m,fromMic);return}if(!waitOn()||!playing||pend>=N.length)return;const n=N[pend];if(now<n.t-.001)return;
+function waitScore(early){const d=early>0?early:waitIdx===pend?(performance.now()-waitT0)/1000:0;SC.inputs++;
+  const j=JUDGE.find(x=>d<=x[0]);let base=15,txt=early>0?"Korai":"Megvan",col="#ff8a3d";if(j){txt=j[1];base=j[2];col=j[3]}
+  if(base>=40){SC.combo++;SC.max=Math.max(SC.max,SC.combo)}else SC.combo=0;
+  if(base===100)SC.perf++;SC.hits++;SC.judged++;SC.sum+=base;const gain=Math.round(base*(1+Math.min(SC.combo,10)*.1));SC.pts+=gain;judge(txt+" +"+gain,col);hud()}
+function hit(m,fromMic){const N=mel.notes;if(playing&&!demo&&!waitOn()){scoreInput(m,fromMic);return}if(!waitOn()||!playing||pend>=N.length)return;const n=N[pend];
+  const early=(n.t-now)*spb();if(early>(fromMic?.3:.001))return;
   if(fromMic&&m!==n.m&&$("octfree").checked&&m%12===n.m%12)m=n.m;
-  if(fromMic&&m!==n.m){toast("Ezt hallom: "+nm(m)+" – most "+nm(n.m)+" kell");return}
-  if(m===null||m===n.m){if(m===null)tone(n.m,n.d*60/opt.bpm/tempo());burst(n.m,10);pend++;played=pend}
+  if(fromMic&&m!==n.m){lastRes="bad";if(!kid){SC.inputs++;SC.combo=0;judge("Ez "+nm(m)+" – "+nm(n.m)+" kell","#ff8a8a");hud()}else toast("Ezt hallom: "+nm(m)+" – most "+nm(n.m)+" kell");return}
+  if(m===null||m===n.m){lastRes="ok";if(!kid&&!demo)waitScore(early);if(m===null)tone(n.m,n.d*60/opt.bpm/tempo());burst(n.m,10);pend++;played=pend}
   else if(kid){const k=keyEl[m];if(k){k.classList.add("bad");setTimeout(()=>k.classList.remove("bad"),350)}toast("Hoppá! A világító billentyűt keresd.")}}
 
 /* ---------- Mikrofon: hangfelismerés (YIN) ---------- */
@@ -979,9 +1004,14 @@ function micFrame(){if(!micOn||!an)return;if((micTick=(micTick+1)%2))return;
   if(m!==lastM&&(m%12)!==(lastM%12))armed=true;
   let speaking=false;try{speaking=speechSynthesis.speaking}catch(e){}
   if(armed&&performance.now()>lastToneAt+250&&!speaking){armed=false;lastM=m;peak=r;minSince=r;onMicNote(m)}}
-function onMicNote(m){const k=keyEl[m]||keyEl[Object.keys(keyEl).find(x=>x%12===m%12)];
-  if(k){k.classList.add("down");setTimeout(()=>k.classList.remove("down"),160)}
-  if(playing)hit(m,true)}
+let micT=0;
+function onMicNote(m){lastRes="";if(playing)hit(m,true);micShow(m,lastRes)}
+function micShow(m,res){const k=keyEl[m]||keyEl[Object.keys(keyEl).find(x=>x%12===m%12)],e=$("micnote");
+  kb.querySelectorAll(".k.mic").forEach(x=>x.classList.remove("mic","ok","bad"));
+  if(k){k.classList.add("mic","down");if(res)k.classList.add(res)}
+  const g=k?geo(+k.dataset.m):null;e.style.left=g?Math.max(8,Math.min(92,(g.x+g.w/2)*100))+"%":"50%";
+  e.className="micnote show"+(res?" "+res:"");e.innerHTML=esc(nm(m))+`<small>${res==="ok"?"✓ jó hang":res==="bad"?"✗ nem ez":"🎤 hallom"}</small>`;
+  clearTimeout(micT);micT=setTimeout(()=>{e.classList.remove("show");kb.querySelectorAll(".k.mic").forEach(x=>x.classList.remove("mic","ok","bad","down"))},650)}
 $("mic").onclick=async()=>{if(micOn){micOn=false;micStop();$("mic").setAttribute("aria-pressed","false");$("micp").classList.remove("show");$("wait").checked=false;keysOn="";return}
   $("micp").classList.add("show");const ok=await micStart();micOn=ok;$("mic").setAttribute("aria-pressed",String(ok));if(ok){$("heard").textContent="–";if(!$("wait").checked){$("wait").checked=true;keysOn=""}}};
 
@@ -1061,7 +1091,9 @@ $("kstars").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if
 $("kSay").onchange=()=>store("kd-say",$("kSay").checked?"1":"0");
 $("again").onclick=()=>{reset();start()};
 $("opt").onchange=e=>setOpt(e.target.value);
-$("tempo").oninput=e=>{$("tv").textContent=e.target.value+"%";store("kd-tempo",e.target.value)};
+const setTempo=v=>{$("tempo").value=v;$("tempo2").value=v;$("tv").textContent=v+"%";$("tv2").textContent=v+"%";store("kd-tempo",v)};
+$("tempo").oninput=e=>setTempo(e.target.value);$("tempo2").oninput=e=>setTempo(e.target.value);
+$("kw").oninput=e=>{if(!$("calon").checked){$("calon").checked=true;saveChk("calon");calStart=null}calCount=Math.round(+e.target.value*10)/10;store("kd-cnt",calCount);layoutKeys()};
 const saveChk=id=>store("kd-"+id,$(id).checked?"1":"0");
 $("wait").onchange=()=>{saveChk("wait");keysOn=""};
 $("snd").onchange=()=>saveChk("snd");
@@ -1076,7 +1108,7 @@ $("full").onclick=()=>{const b=$("pband"),on=!b.classList.contains("full");b.cla
   try{if(on&&b.requestFullscreen)b.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&$("pband").classList.contains("full")){$("pband").classList.remove("full");document.body.classList.remove("lock");$("full").innerHTML="⛶ <span class=lbl>Teljes képernyő</span>"}});
 /* beállítások visszatöltése */
-{const t=load("kd-tempo");if(t){$("tempo").value=t;$("tv").textContent=t+"%"}
+{const t=load("kd-tempo");if(t){$("tempo").value=t;$("tv").textContent=t+"%";$("tempo2").value=t;$("tv2").textContent=t+"%"}
  for(const id of["snd","names","only","calon"]){const v=load("kd-"+id);if(v!==null)$(id).checked=v==="1"}
  {const v=+load("kd-cnt");if(v>=3&&v<=22)calCount=v}
  {const v=load("kd-syms");if(v!==null)$("syms").checked=v==="1"}
