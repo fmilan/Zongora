@@ -1178,7 +1178,7 @@ function draw(dt){
   for(let m=LO;m<=HI;m++)if(m%12===0||m%12===5){const g0=geo(m);if(!g0)continue;const gx=Math.round(g0.x*W)+.5;x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}
   const ppb=H/5,N=mel.notes,ww=W/NWH,names=$("names").checked;
   x.font=`700 ${Math.max(10,Math.min(16,ww*.5))}px system-ui,sans-serif`;x.textAlign="center";x.textBaseline="bottom";
-  N.forEach((n,i)=>{const yb=H-(n.t-now)*ppb,yt=yb-n.d*ppb+3;if(yb<0||yt>H)return;const g=geo(n.m);
+  N.forEach((n,i)=>{const nx2=N[i+1],rep=nx2&&nx2.m===n.m&&nx2.t-(n.t+n.d)<.02,yb=H-(n.t-now)*ppb,yt=yb-n.d*ppb+(rep?Math.min(12,Math.max(6,ppb*.12)):3);if(yb<0||yt>H)return;const g=geo(n.m);
     if(!g||g.x+g.w>1.001||g.x<0){const left=!g?n.m<LO:g.x<0,ax=left?4:W-4,ay=Math.min(H-8,Math.max(14,yb-8));x.globalAlpha=i<pend?.3:1;x.fillStyle=COL[n.m%12];x.beginPath();x.moveTo(ax,ay);x.lineTo(ax+(left?14:-14),ay-9);x.lineTo(ax+(left?14:-14),ay+9);x.fill();x.font="700 13px system-ui,sans-serif";x.textAlign=left?"left":"right";x.fillText(nm(n.m),ax+(left?18:-18),ay+5);x.textAlign="center";x.font=`700 ${Math.max(10,Math.min(16,ww*.5))}px system-ui,sans-serif`;return}
     const nx=g.x*W+1.5,nw=g.w*W-3;
     x.globalAlpha=seg&&(i<seg.a||i>seg.b)?.12:i<pend?.28:1;x.fillStyle=COL[n.m%12];x.beginPath();x.roundRect?x.roundRect(nx,yt,nw,yb-yt,6):x.rect(nx,yt,nw,yb-yt);x.fill();
